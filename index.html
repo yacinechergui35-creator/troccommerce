@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrocCommerce</title>
+<meta name="description" content="TrocCommerce : l'application de troc entre commerces de quartier. Publiez votre stock, parcourez la vitrine, proposez des échanges sans argent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sand:#e2dfce;--paper:#fbf8f3;--line:#d6d2c1;--ink:#23291f;--muted:#6f6c5f;--forest:#2f5d4d;--forest-d:#234a3c;--gold:#b8892f;--gold-soft:#f3e7c6;--danger:#b4483a;
+--sans:Inter,ui-sans-serif,system-ui,sans-serif;--serif:Fraunces,ui-serif,Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--sand);color:var(--ink)}
+body{font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,p{margin:0}
+.app{max-width:672px;margin:0 auto;padding-bottom:64px;min-height:100dvh}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(35,41,31,.06),0 4px 14px rgba(35,41,31,.04)}
+.tag{font:500 10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:6px;padding:2px 7px;color:var(--muted);white-space:nowrap;display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;font-size:14px;font-weight:500;padding:9px 14px;white-space:nowrap;transition:background .15s,opacity .15s;min-height:40px}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:focus-visible,.field:focus-visible,.tab:focus-visible,.link:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.primary{background:var(--forest);color:#fff}.primary:hover:not(:disabled){background:var(--forest-d)}
+.dark{background:var(--ink);color:#fff}
+.ghost{background:#fff;border:1px solid var(--line)}.ghost:hover:not(:disabled){background:#f4f1e8}
+.soft{background:rgba(214,210,193,.7)}
+.dangerb{background:var(--danger);color:#fff}
+.field{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;outline:none}
+.field:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(47,93,77,.15)}
+textarea.field{resize:vertical}
+.mono{font-family:var(--mono)}
+.lbl{font:10.5px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.serif{font-family:var(--serif);font-weight:600}
+.muted{color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.stack>*+*{margin-top:12px}
+.av{display:grid;place-items:center;border-radius:50%;background:var(--sand);flex:none}
+.logo{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;flex:none}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.02em}.brand b{color:var(--forest)}
+header{position:sticky;top:0;z-index:30;background:rgba(226,223,206,.95);backdrop-filter:blur(6px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 12px}
+.me{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 10px 6px 6px;max-width:230px}
+.me span.n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+nav{display:flex;border-bottom:1px solid var(--line);padding:0 6px}
+.tab{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:5px;padding:12px 6px;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px;color:rgba(35,41,31,.75)}
+.tab[aria-selected=true]{border-color:var(--forest);color:var(--forest);font-weight:500}
+.cnt{font-size:11px;border-radius:6px;padding:1px 6px;font-weight:500;background:rgba(214,210,193,.7);color:rgba(35,41,31,.7)}
+.tab[aria-selected=true] .cnt{background:var(--forest);color:#fff}
+.cnt.hot{background:var(--gold)!important;color:#fff!important}
+main{padding:16px 16px 0}
+main>*+*{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{padding:12px}
+.stat .v{font-size:24px;font-weight:600;margin-top:8px}
+.stat .lbl{display:flex;gap:6px;align-items:flex-start}
+.item{padding:16px}
+.item h3{font-size:15px;font-weight:600}
+.emo{font-size:24px;line-height:1;padding-top:2px;flex:none}
+.desc{font-size:14.5px;color:rgba(35,41,31,.82);margin-top:10px}
+.search{position:relative}.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}.search .field{padding-left:36px}
+.empty{padding:32px 24px;text-align:center;color:var(--muted);font-size:14px}
+.h2{display:flex;align-items:center;gap:8px;font:600 19px/1.2 var(--serif)}
+.ticket.pend-in{border-color:rgba(184,137,47,.6)}
+.ticket.acc{border-color:rgba(47,93,77,.4)}
+.ticket.off{opacity:.7}
+.st-pending{border-color:rgba(184,137,47,.7);color:var(--gold);background:rgba(243,231,198,.6)}
+.st-accepted{border-color:rgba(47,93,77,.5);color:var(--forest);background:rgba(47,93,77,.1)}
+.perf{position:relative;margin:10px 0;border-top:1px dashed var(--line)}
+.perf:before,.perf:after{content:"";position:absolute;top:-8px;width:14px;height:14px;border-radius:50%;background:var(--sand);border:1px solid var(--line)}
+.perf:before{left:-24px}.perf:after{right:-24px}
+.ticket{overflow:hidden}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(35,41,31,.4);display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:640px){.overlay{align-items:center;padding:16px}}
+.modal{width:100%;max-width:448px;padding:20px;max-height:92dvh;overflow-y:auto;border-bottom-left-radius:0;border-bottom-right-radius:0}
+@media(min-width:640px){.modal{border-radius:14px}}
+.modal>*+*{margin-top:16px}
+.box{display:flex;align-items:center;gap:12px;border-radius:10px;background:rgba(226,223,206,.5);padding:12px}
+.qty{width:80px;flex:none;text-align:center}
+.toast{position:fixed;bottom:20px;left:0;right:0;z-index:50;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.toast div{display:flex;align-items:center;gap:10px;border-radius:12px;padding:12px 16px;font-size:14px;color:#fff;background:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:380px;animation:up .2s ease-out}
+.toast div.err{background:var(--danger)}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.toast div{animation:none}}
+.menu{position:absolute;right:0;margin-top:8px;z-index:20;width:240px;padding:6px;font-size:14px}
+.menu button{display:block;width:100%;text-align:left;padding:9px 12px;border-radius:8px}
+.menu button:hover{background:rgba(226,223,206,.6)}
+.picker{position:absolute;top:50px;left:0;z-index:10;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:240px}
+.picker button{font-size:20px;border-radius:8px;padding:6px}.picker button:hover{background:var(--sand)}
+.conv{width:100%;display:flex;align-items:center;gap:12px;padding:14px;text-align:left}
+.conv+.conv{border-top:1px solid var(--line)}
+.conv:hover{background:rgba(226,223,206,.4)}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:11px;background:var(--gold);color:#fff;border-radius:999px;padding:0 6px;min-width:20px;text-align:center}
+.thread{display:flex;flex-direction:column;height:calc(100dvh - 150px);min-height:420px;overflow:hidden}
+.thead{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}
+.ongoing{padding:8px 12px;background:rgba(243,231,198,.6);border-bottom:1px solid var(--line);font-size:13px}
+.msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:80%;border-radius:18px;padding:8px 14px;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub.mine{align-self:flex-end;background:var(--forest);color:#fff;border-bottom-right-radius:6px}
+.bub.their{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px}
+.bub .t{font:10px var(--mono);margin-top:4px;color:var(--muted)}
+.bub.mine .t{color:rgba(255,255,255,.7);text-align:right}
+.typing{align-self:flex-start;font-size:13px;color:var(--muted);font-style:italic}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.auth{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px}
+.auth form{width:100%;max-width:384px;padding:20px}
+.auth form>*+*{margin-top:14px}
+.link{color:var(--forest);font-weight:500}
+.info{font-size:14px;color:var(--forest);background:rgba(47,93,77,.1);border-radius:8px;padding:10px}
+.err-t{font-size:14px;color:var(--danger)}
+.demo{width:100%;max-width:384px;margin-top:16px;padding:16px}
+.demo .acc{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:10px;text-align:left}
+.demo .acc:hover{background:rgba(226,223,206,.6)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.icon-btn{color:var(--muted);padding:6px;border-radius:8px}.icon-btn:hover{color:var(--forest)}
+@media(max-width:470px){.tab .ic{display:none}.tab{font-size:13.5px;padding:12px 3px}.top{padding-inline:12px}.brand{font-size:18px}.me{max-width:170px}}
+@media(max-width:360px){.brand{display:none}}
+</style>
+</head>
+<body>
+<div id="root"><div class="auth muted">Chargement…</div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const KEY = 'troccommerce-demo-v1';
+const CATS = ['Décoration','Fournitures','Boissons','Emballage','Alimentaire'];
+const PEMO = ['📦','🫒','🍓','🛍️','💐','🏺','🎀','☕','🥤','🍯','🌾','🍞','🧀','🥖','🍷','🧴','🕯️','🌿','🥚','🍫'];
+const BEMO = ['🫒','🌸','☕','🥐','🧀','🍷','🌿','🛒','🏪','🍞'];
+const KINDS = ['Épicerie','Fleuriste','Café','Boulangerie','Fromagerie','Caviste','Restaurant','Autre commerce'];
+const STATUS = {pending:'En attente',accepted:'Conclu',refused:'Refusé',cancelled:'Annulé'};
+const DEMO_PW = 'troc-demo-2026';
+
+const I = (d, s=16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ic = {
+  swap: s => I('<path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/>', s),
+  store: s => I('<path d="M3 9 4.5 4h15L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>', s),
+  boxes: s => I('<path d="M12 3 7.5 5.5v5L12 13l4.5-2.5v-5Z"/><path d="M7.5 10.5 3 13v5l4.5 2.5L12 18v-5"/><path d="m16.5 10.5 4.5 2.5v5l-4.5 2.5L12 18"/>', s),
+  chat: s => I('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>', s),
+  search: s => I('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', s),
+  trash: s => I('<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/>', s),
+  plus: s => I('<path d="M12 5v14M5 12h14"/>', s),
+  x: s => I('<path d="M6 6l12 12M18 6 6 18"/>', s),
+  check: s => I('<path d="m5 12 5 5 9-10"/>', s),
+  clock: s => I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
+  checkc: s => I('<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', s),
+  inbox: s => I('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6Z"/>', s),
+  send: s => I('<path d="M21 3 10 14"/><path d="M21 3 14 21l-4-7-7-4Z"/>', s),
+  chev: s => I('<path d="m8 10 4 4 4-4"/>', s),
+  back: s => I('<path d="M19 12H5M11 18l-6-6 6-6"/>', s),
+};
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const now = () => new Date().toISOString();
+const ago = m => new Date(Date.now() - m * 60000).toISOString();
+const time = iso => { const d = new Date(iso); return new Date().toDateString() === d.toDateString() ? d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}) : d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}); };
+
+function seed() {
+  const shops = [
+    ['epicerie','epicerie@troc.demo','Épicerie Bontemps','🫒','Épicerie',[
+      ['🫒',"Huile d'olive AOP",'Alimentaire',24,'bouteilles','Pressée à froid, fournisseur local'],
+      ['🍓','Confiture artisanale','Alimentaire',40,'pots','Fraise et abricot, petits producteurs'],
+      ['🛍️','Sacs kraft compostables','Emballage',300,'unités','Format moyen, poignées plates']]],
+    ['fleuriste','fleuriste@troc.demo','Fleuriste Pétale','🌸','Fleuriste',[
+      ['💐','Bouquets de saison','Décoration',15,'bouquets','Fleurs fraîches renouvelées chaque semaine'],
+      ['🏺','Vases en grès','Décoration',10,'unités','Fabrication artisanale, coloris terracotta'],
+      ['🎀','Rubans satin','Fournitures',50,'rouleaux','Plusieurs coloris, 10m par rouleau']]],
+    ['cafe','cafe@troc.demo','Café Lucien','☕','Café',[
+      ['☕','Grains de café torréfié','Boissons',30,'kg','Torréfaction artisanale, mélange maison'],
+      ['🥤','Gobelets recyclables','Emballage',500,'unités','Carton kraft, couvercles inclus'],
+      ['🍯','Sirops aromatisés','Boissons',18,'bouteilles','Vanille, caramel, noisette']]],
+    ['boulangerie','boulangerie@troc.demo','Boulangerie Foisonnée','🥐','Boulangerie',[
+      ['🌾','Farine de meule bio','Alimentaire',60,'kg','Blé ancien, moulin local'],
+      ['📦','Boîtes pâtisserie','Emballage',200,'unités','Format carré, fenêtre kraft'],
+      ['🍞','Levain mère','Alimentaire',5,'kg','Entretenu quotidiennement']]],
+  ];
+  const db = {users:[],businesses:[],products:[],exchanges:[],messages:[],session:null,tab:'vitrine'};
+  let t = 600;
+  for (const [id,email,name,emoji,kind,prods] of shops) {
+    db.users.push({email,pw:DEMO_PW,id,demo:true});
+    db.businesses.push({id,name,emoji,kind,demo:true});
+    for (const [e,n,c,q,u,d] of prods) db.products.push({id:uid(),business_id:id,emoji:e,name:n,category:c,quantity:q,unit:u,description:d,received:false,created_at:ago(t--)});
+  }
+  const p = (b,n) => db.products.find(x => x.business_id === b && x.name === n);
+  const ex = (from,on,oq,to,rn,rq,msg,m) => { const o=p(from,on), r=p(to,rn);
+    db.exchanges.push({id:uid(),proposer_id:from,receiver_id:to,offered_product_id:o.id,offered_qty:oq,offered_name:o.name,offered_emoji:o.emoji,offered_unit:o.unit,requested_product_id:r.id,requested_qty:rq,requested_name:r.name,requested_emoji:r.emoji,requested_unit:r.unit,message:msg,status:'pending',created_at:ago(m)}); };
+  ex('cafe','Sirops aromatisés',2,'epicerie',"Huile d'olive AOP",3,"On teste un échange pour notre carte d'automne ?",90);
+  ex('epicerie','Sacs kraft compostables',50,'boulangerie','Boîtes pâtisserie',50,'On a un surplus de sacs, ça vous dépanne ?',45);
+  db.messages.push({id:uid(),sender_id:'cafe',recipient_id:'epicerie',body:"Bonjour ! Votre huile d'olive est-elle bio ?",read_at:null,created_at:ago(12)});
+  return db;
+}
+
+let db;
+try { db = JSON.parse(localStorage.getItem(KEY)) } catch { db = null }
+if (!db || !db.users) db = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(db)) } catch {} };
+save();
+
+const ui = {chatWith:null,menu:false,profile:false,propose:null,adding:false,picker:false,newEmoji:PEMO[0],confirm:null,q:'',cat:'Toutes',authMode:'login',authErr:'',authInfo:'',typing:null};
+const $ = s => document.querySelector(s);
+const biz = id => db.businesses.find(b => b.id === id);
+const me = () => db.session && biz(db.session);
+const mine = () => db.products.filter(p => p.business_id === db.session);
+const myEx = () => db.exchanges.filter(e => e.proposer_id === db.session || e.receiver_id === db.session);
+const unread = () => db.messages.filter(m => m.recipient_id === db.session && !m.read_at).length;
+
+let toastT;
+function toast(text, kind='ok') {
+  $('#toast').innerHTML = `<div class="${kind==='error'?'err':''}">${kind==='ok'?ic.check():''}${esc(text)}</div>`;
+  clearTimeout(toastT); toastT = setTimeout(() => $('#toast').innerHTML = '', 3200);
+}
+
+/* ---------- rendu ---------- */
+function render() {
+  const root = $('#root');
+  const focusId = document.activeElement?.id, sel = document.activeElement?.selectionStart;
+  root.innerHTML = db.session && me() ? shell() : auth();
+  if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus(); try { if (sel != null) el.setSelectionRange(sel, sel) } catch {} } }
+  const m = $('.msgs'); if (m) m.scrollTop = m.scrollHeight;
+}
+
+function logo(size=40) {
+  return `<span class="logo" style="width:${size}px;height:${size}px">${ic.swap(size*.45)}</span>`;
+}
+
+function auth() {
+  const m = ui.authMode;
+  const title = m==='login'?'Connexion':m==='signup'?'Créer un compte commerce':'Mot de passe oublié';
+  const cta = m==='login'?'Se connecter':m==='signup'?'Créer mon compte':'Envoyer le lien';
+  const demos = db.businesses.filter(b => b.demo);
+  return `<div class="auth">
+    <div class="row" style="gap:10px;margin-bottom:8px">${logo(44)}<span class="brand" style="font-size:24px;display:inline">Troc<b>Commerce</b></span></div>
+    <p class="muted" style="font-size:14px;margin-bottom:28px;text-align:center;max-width:300px">Échangez vos produits avec les commerces de votre quartier, sans argent.</p>
+    <form class="card" id="authForm" novalidate>
+      <h1 class="serif" style="font-size:20px">${title}</h1>
+      ${m==='signup'?`<div><label class="lbl" for="a-name">Votre commerce</label>
+        <div class="row" style="margin-top:4px"><select class="field" id="a-emoji" style="width:68px;font-size:20px;padding:6px" aria-label="Emoji du commerce">${BEMO.map(e=>`<option>${e}</option>`).join('')}</select>
+        <input class="field" id="a-name" placeholder="Épicerie Bontemps" maxlength="80"></div></div>
+        <div><label class="lbl" for="a-kind">Type</label><select class="field" id="a-kind" style="margin-top:4px">${KINDS.map(k=>`<option>${k}</option>`).join('')}</select></div>`:''}
+      <div><label class="lbl" for="a-email">Email</label><input class="field" id="a-email" type="email" autocomplete="email" placeholder="contact@moncommerce.fr" style="margin-top:4px"></div>
+      ${m!=='reset'?`<div><label class="lbl" for="a-pw">Mot de passe</label><input class="field" id="a-pw" type="password" autocomplete="${m==='login'?'current-password':'new-password'}" style="margin-top:4px"></div>`:''}
+      ${ui.authErr?`<p class="err-t">${esc(ui.authErr)}</p>`:''}
+      ${ui.authInfo?`<p class="info">${esc(ui.authInfo)}</p>`:''}
+      <button class="btn primary" style="width:100%">${cta}</button>
+      <div class="row between" style="font-size:14px">
+        ${m==='login'?`<button type="button" class="link" data-act="mode" data-v="signup">Créer un compte</button><button type="button" class="muted" data-act="mode" data-v="reset">Mot de passe oublié ?</button>`
+        :`<button type="button" class="link" data-act="mode" data-v="login">← J'ai déjà un compte</button>`}
+      </div>
+    </form>
+    ${m==='login'?`<div class="card demo">
+      <div class="lbl" style="margin-bottom:6px">Comptes de démonstration</div>
+      ${demos.map(b=>`<button class="acc" data-act="demo" data-id="${esc(b.id)}"><span class="av" style="width:34px;height:34px;font-size:18px">${esc(b.emoji)}</span><span style="flex:1"><span style="display:block;font-weight:500">${esc(b.name)}</span><span class="mono muted" style="font-size:11.5px">${esc(db.users.find(u=>u.id===b.id)?.email)}</span></span><span style="transform:rotate(-90deg);color:var(--muted)">${ic.chev()}</span></button>`).join('')}
+      <p class="muted" style="font-size:12.5px;margin-top:8px">Mot de passe : <span class="mono">${DEMO_PW}</span>. Les données restent dans ce navigateur.</p>
+    </div>`:''}
+  </div>`;
+}
+
+function shell() {
+  const b = me(), ex = myEx();
+  const pending = ex.filter(e => e.status==='pending').length, done = ex.filter(e => e.status==='accepted').length;
+  const u = unread(), n = mine().length;
+  const tabs = [['vitrine','Vitrine',ic.store()],['stock','Mon stock',ic.boxes(),n],['echanges','Échanges',ic.swap(),pending],['messages','Messages',ic.chat(),u||undefined,u>0]];
+  let body = '';
+  if (db.tab==='vitrine') body = vitrine();
+  else if (db.tab==='stock') body = stock();
+  else if (db.tab==='echanges') body = exchanges();
+  else body = messages();
+  return `<div class="app">
+  <header>
+    <div class="top">
+      <div class="row" style="gap:10px">${logo()}<span class="brand">Troc<b>Commerce</b></span></div>
+      <div style="position:relative">
+        <button class="me" data-act="menu" aria-haspopup="menu" aria-expanded="${ui.menu}"><span class="av" style="width:32px;height:32px;font-size:18px">${esc(b.emoji)}</span><span class="n">${esc(b.name)}</span><span class="muted" style="flex:none">${ic.chev()}</span></button>
+        ${ui.menu?`<div class="card menu" role="menu">
+          <div class="muted" style="padding:8px 12px;font-size:12px">${esc(b.kind)}</div>
+          <button role="menuitem" data-act="profile">Modifier mon commerce</button>
+          <button role="menuitem" data-act="logout">Changer de commerce</button>
+          <button role="menuitem" data-act="reset">Réinitialiser la démo</button>
+          <button role="menuitem" data-act="logout" style="color:var(--danger)">Se déconnecter</button>
+        </div>`:''}
+      </div>
+    </div>
+    <nav role="tablist">${tabs.map(([id,l,i,c,h])=>`<button class="tab" role="tab" data-act="tab" data-v="${id}" aria-selected="${db.tab===id}"><span class="ic">${i}</span>${l}${c!==undefined?`<span class="cnt ${h?'hot':''}">${c}</span>`:''}</button>`).join('')}</nav>
+  </header>
+  <main>
+    ${db.tab!=='messages'?`<div class="stats">
+      ${stat(ic.boxes(12),'Produits en stock',n)}${stat(ic.clock(12),'Échanges en attente',pending)}${stat(ic.checkc(12),'Échanges conclus',done)}
+    </div>`:''}
+    ${body}
+  </main>
+  ${ui.propose?proposeModal():''}
+  ${ui.profile?profileModal():''}
+  </div>`;
+}
+const stat = (i,l,v) => `<div class="card stat"><div class="lbl muted"><span style="margin-top:1px">${i}</span><span>${l}</span></div><div class="v">${v}</div></div>`;
+
+function vitrine() {
+  const q = ui.q.trim().toLowerCase();
+  const others = db.products.filter(p => p.business_id !== db.session && p.quantity > 0);
+  const items = others.filter(p => (ui.cat==='Toutes' || p.category===ui.cat) && (!q || [p.name,p.description,p.category,biz(p.business_id)?.name].some(s => s?.toLowerCase().includes(q))));
+  return `<div class="stack">
+    <label class="search">${ic.search()}<input class="field" id="v-q" placeholder="Rechercher un produit chez vos confrères..." value="${esc(ui.q)}" aria-label="Rechercher"></label>
+    <select class="field" id="v-cat" aria-label="Catégorie"><option>Toutes</option>${CATS.map(c=>`<option ${ui.cat===c?'selected':''}>${c}</option>`).join('')}</select>
+    ${items.length===0?`<div class="card empty">${others.length?'Aucun produit ne correspond à votre recherche.':"Aucun autre commerce n'a encore publié de produit. Invitez vos voisins commerçants !"}</div>`:
+    items.map(p => { const b = biz(p.business_id); return `<article class="card item">
+      <div class="row" style="align-items:flex-start;gap:12px"><div class="emo">${esc(p.emoji)}</div>
+        <div style="flex:1"><div class="row between" style="align-items:flex-start">
+          <div><h3>${esc(p.name)}</h3><div class="row" style="gap:6px;margin-top:2px"><span class="av" style="width:24px;height:24px;font-size:13px">${esc(b?.emoji)}</span><span class="ell">${esc(b?.name)}</span></div></div>
+          <span class="tag">${esc(p.category)}</span></div></div></div>
+      ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
+      <div class="row between" style="margin-top:12px"><span class="mono" style="font-size:12.5px;color:rgba(35,41,31,.8)">${p.quantity} ${esc(p.unit)} disponibles</span>
+        <div class="row" style="gap:6px;flex:none"><button class="btn ghost" style="padding:8px 10px" data-act="chat" data-id="${esc(p.business_id)}" aria-label="Écrire à ${esc(b?.name)}" title="Discuter">${ic.chat()}</button>
+        <button class="btn primary" data-act="propose" data-id="${p.id}">${ic.swap()} Proposer un échange</button></div></div>
+    </article>`}).join('')}
+  </div>`;
+}
+
+function stock() {
+  const list = [...mine()].reverse();
+  return `<div class="stack">
+    <div class="row between" style="padding-top:4px"><h2 class="serif" style="font-size:20px">Votre inventaire</h2>
+      ${ui.adding?`<button class="btn soft" data-act="add-toggle">${ic.x(14)} Annuler</button>`:`<button class="btn dark" data-act="add-toggle">${ic.plus(14)} Ajouter un produit</button>`}</div>
+    ${ui.adding?`<form class="card item stack" id="addForm" novalidate>
+      <div class="row" style="position:relative">
+        <button type="button" class="field" style="width:56px;flex:none;font-size:20px;padding:6px 0" data-act="picker" aria-label="Choisir un emoji">${ui.newEmoji}</button>
+        ${ui.picker?`<div class="card picker">${PEMO.map(e=>`<button type="button" data-act="emoji" data-v="${e}">${e}</button>`).join('')}</div>`:''}
+        <input class="field" id="s-name" placeholder="Nom du produit" maxlength="80">
+      </div>
+      <select class="field" id="s-cat" aria-label="Catégorie">${CATS.map(c=>`<option ${c==='Alimentaire'?'selected':''}>${c}</option>`).join('')}</select>
+      <div class="row"><input class="field" id="s-qty" type="number" inputmode="numeric" min="1" placeholder="Quantité" aria-label="Quantité"><input class="field" id="s-unit" placeholder="unités" maxlength="30" aria-label="Unité"></div>
+      <textarea class="field" id="s-desc" placeholder="Description courte" maxlength="200" rows="2"></textarea>
+      <button class="btn primary" style="width:100%">Ajouter au stock</button>
+    </form>`:''}
+    ${list.length===0&&!ui.adding?`<div class="card empty">Votre stock est vide. Ajoutez vos premiers produits à échanger.</div>`:''}
+    ${list.map(p=>`<article class="card item"><div class="row" style="align-items:flex-start;gap:12px"><div class="emo">${esc(p.emoji)}</div>
+      <div style="flex:1"><div class="row between" style="align-items:flex-start"><h3>${esc(p.name)}</h3>
+        ${ui.confirm===p.id?`<div class="row" style="gap:6px"><button class="btn ghost" style="font-size:12px;padding:4px 8px;min-height:32px" data-act="keep">Garder</button><button class="btn dangerb" style="font-size:12px;padding:4px 8px;min-height:32px" data-act="del" data-id="${p.id}">Supprimer</button></div>`
+        :`<button class="icon-btn" style="color:var(--danger);margin:-6px" data-act="confirm" data-id="${p.id}" aria-label="Supprimer ${esc(p.name)}">${ic.trash()}</button>`}</div>
+        <span class="tag" style="margin-top:6px">${esc(p.category)}</span>
+        <p style="font-size:14px;color:rgba(35,41,31,.82);margin-top:8px">${p.received?`<span style="color:var(--gold)">Reçu en échange · </span>`:''}${esc(p.description)}</p>
+        <div class="mono" style="font-size:13px;margin-top:8px;color:rgba(35,41,31,.8)">${p.quantity} ${esc(p.unit)}</div></div></div></article>`).join('')}
+  </div>`;
+}
+
+function exchanges() {
+  const order = (a,b) => (b.status==='pending') - (a.status==='pending') || b.created_at.localeCompare(a.created_at);
+  const rec = db.exchanges.filter(e => e.receiver_id===db.session).sort(order);
+  const sent = db.exchanges.filter(e => e.proposer_id===db.session).sort(order);
+  return `<div class="stack" style="--gap:24px">
+    <h2 class="h2">${ic.inbox()} Propositions reçues</h2>
+    ${rec.length?rec.map(e=>ticket(e,true)).join(''):`<div class="card empty">Aucune proposition reçue pour l'instant.</div>`}
+    <h2 class="h2" style="padding-top:12px">${ic.send()} Propositions envoyées</h2>
+    ${sent.length?sent.map(e=>ticket(e,false)).join(''):`<div class="card empty">Vous n'avez encore rien proposé. Parcourez la vitrine !</div>`}
+  </div>`;
+}
+function ticket(e, incoming) {
+  const o = biz(incoming?e.proposer_id:e.receiver_id), pend = e.status==='pending';
+  const line = (l,em,n,q,u) => `<div style="margin-top:8px"><div class="lbl">${l}</div><div class="row" style="margin-top:4px;font-size:15px;flex-wrap:wrap;gap:6px"><span style="font-size:18px">${esc(em)}</span><span style="font-weight:500">${esc(n)}</span><span style="color:rgba(35,41,31,.7)">· ${q} ${esc(u)}</span></div></div>`;
+  const cls = pend&&incoming?'pend-in':e.status==='accepted'?'acc':!pend?'off':'';
+  return `<article class="card item ticket ${cls}">
+    <div class="row between"><div class="row"><span class="av" style="width:28px;height:28px">${esc(o?.emoji)}</span><span class="ell" style="font-size:16px">${esc(o?.name??'Commerce')}</span></div>
+      <div class="row" style="flex:none">${o?`<button class="icon-btn" data-act="chat" data-id="${esc(o.id)}" aria-label="Discuter avec ${esc(o.name)}" title="Discuter">${ic.chat()}</button>`:''}<span class="tag st-${e.status}">${STATUS[e.status]}</span></div></div>
+    ${line(incoming?'Ils donnent':'Vous donnez',e.offered_emoji,e.offered_name,e.offered_qty,e.offered_unit)}
+    <div class="perf"></div>
+    ${line(incoming?'Ils demandent':'Vous demandez',e.requested_emoji,e.requested_name,e.requested_qty,e.requested_unit)}
+    ${e.message?`<p style="font-style:italic;font-size:13.5px;color:rgba(35,41,31,.75);margin-top:10px">“${esc(e.message)}”</p>`:''}
+    ${pend&&incoming?`<div class="g2" style="margin-top:12px"><button class="btn primary" data-act="accept" data-id="${e.id}">${ic.check(14)} Accepter</button><button class="btn ghost" data-act="refuse" data-id="${e.id}">${ic.x(14)} Refuser</button></div>`:''}
+    ${pend&&!incoming?`<button class="btn ghost" style="width:100%;margin-top:12px;font-size:13px" data-act="cancel" data-id="${e.id}">${ic.x(13)} Annuler la proposition</button>`:''}
+  </article>`;
+}
+
+function messages() {
+  const s = db.session;
+  if (ui.chatWith) return thread(ui.chatWith);
+  const conv = new Map();
+  for (const m of db.messages) {
+    if (m.sender_id!==s && m.recipient_id!==s) continue;
+    const o = m.sender_id===s?m.recipient_id:m.sender_id;
+    const c = conv.get(o) || {last:m,unread:0}; c.last = m;
+    if (m.recipient_id===s && !m.read_at) c.unread++;
+    conv.set(o,c);
+  }
+  const list = [...conv.entries()].sort((a,b)=>b[1].last.created_at.localeCompare(a[1].last.created_at));
+  const others = db.businesses.filter(b => b.id!==s && !conv.has(b.id));
+  return `<div class="stack">
+    <h2 class="serif" style="font-size:20px;padding-top:4px">Messages</h2>
+    ${list.length===0?`<div class="card empty">Aucune conversation. Écrivez à un confrère pour négocier un échange.</div>`:
+    `<div class="card" style="overflow:hidden">${list.map(([id,c])=>{const b=biz(id);return `<button class="conv" data-act="chat" data-id="${esc(id)}">
+      <span class="av" style="width:40px;height:40px;font-size:20px">${esc(b?.emoji)}</span>
+      <div style="flex:1"><div class="row between"><span class="ell" style="${c.unread?'font-weight:600':''}">${esc(b?.name??'Commerce')}</span><span class="mono muted" style="font-size:11px;flex:none">${time(c.last.created_at)}</span></div>
+      <div class="row between" style="margin-top:2px"><span class="ell" style="font-size:14px;color:${c.unread?'var(--ink)':'var(--muted)'}">${c.last.sender_id===s?'Vous : ':''}${esc(c.last.body)}</span>${c.unread?`<span class="badge">${c.unread}</span>`:''}</div></div></button>`}).join('')}</div>`}
+    ${others.length?`<div class="stack" style="padding-top:8px"><div class="lbl">Démarrer une conversation</div><div class="chips">${others.map(b=>`<button class="btn ghost" style="font-size:13px;padding:6px 12px" data-act="chat" data-id="${esc(b.id)}"><span>${esc(b.emoji)}</span> ${esc(b.name)}</button>`).join('')}</div></div>`:''}
+  </div>`;
+}
+function thread(id) {
+  const s = db.session, o = biz(id);
+  const msgs = db.messages.filter(m => (m.sender_id===id&&m.recipient_id===s)||(m.sender_id===s&&m.recipient_id===id));
+  const pe = db.exchanges.find(e => e.status==='pending' && ((e.proposer_id===s&&e.receiver_id===id)||(e.proposer_id===id&&e.receiver_id===s)));
+  return `<div class="card thread">
+    <div class="thead"><button class="icon-btn" data-act="back" aria-label="Retour">${ic.back()}</button><span class="av" style="width:36px;height:36px;font-size:18px">${esc(o?.emoji)}</span>
+      <div><div class="ell" style="font-weight:500">${esc(o?.name??'Commerce')}</div><div class="muted" style="font-size:12px">${esc(o?.kind)}</div></div></div>
+    ${pe?`<div class="ongoing">Échange en cours : ${esc(pe.offered_emoji)} ${pe.offered_qty} ${esc(pe.offered_name)} ⇄ ${esc(pe.requested_emoji)} ${pe.requested_qty} ${esc(pe.requested_name)}</div>`:''}
+    <div class="msgs">
+      ${msgs.length===0?`<div style="margin:auto;text-align:center" class="muted"><div style="display:flex;justify-content:center;margin-bottom:8px">${ic.chat(22)}</div>Dites bonjour et négociez votre échange.</div>`:''}
+      ${msgs.map(m=>{const mm=m.sender_id===s;return `<div class="bub ${mm?'mine':'their'}">${esc(m.body)}<div class="t">${time(m.created_at)}${mm&&m.read_at?' · lu':''}</div></div>`}).join('')}
+      ${ui.typing===id?`<div class="typing">${esc(o?.name)} écrit…</div>`:''}
+    </div>
+    <form class="compose" id="msgForm"><input class="field" id="m-text" placeholder="Votre message…" maxlength="2000" aria-label="Message" autocomplete="off"><button class="btn primary" style="padding:8px 12px" aria-label="Envoyer">${ic.send()}</button></form>
+  </div>`;
+}
+
+function proposeModal() {
+  const t = db.products.find(p => p.id===ui.propose), b = biz(t.business_id);
+  const mp = mine().filter(p => p.quantity>0);
+  return `<div class="overlay" data-act="close-overlay"><form class="card modal" id="proposeForm" role="dialog" aria-modal="true" aria-labelledby="pt">
+    <div class="row between"><h2 id="pt" class="serif" style="font-size:18px">Proposer un échange</h2><button type="button" class="icon-btn" data-act="close" aria-label="Fermer">${ic.x()}</button></div>
+    <section class="stack" style="--x:0"><div class="lbl">Vous demandez à ${esc(b?.emoji)} ${esc(b?.name)}</div>
+      <div class="box"><span style="font-size:24px">${esc(t.emoji)}</span><div style="flex:1"><div style="font-weight:500">${esc(t.name)}</div><div class="mono muted" style="font-size:12px">${t.quantity} ${esc(t.unit)} disponibles</div></div>
+      <input type="number" class="field qty" id="p-want" min="1" max="${t.quantity}" value="1" aria-label="Quantité demandée"></div></section>
+    <div style="display:flex;justify-content:center;color:var(--gold)">${ic.swap(20)}</div>
+    <section class="stack"><div class="lbl">Vous donnez en échange</div>
+      ${mp.length===0?`<p class="box muted" style="font-size:14px">Ajoutez d'abord un produit dans « Mon stock » pour pouvoir proposer un échange.</p>`:
+      `<div class="row"><select class="field" id="p-offer" aria-label="Produit offert">${mp.map(p=>`<option value="${p.id}">${esc(p.emoji)} ${esc(p.name)} (${p.quantity} ${esc(p.unit)})</option>`).join('')}</select>
+      <input type="number" class="field qty" id="p-give" min="1" value="1" aria-label="Quantité offerte"></div>`}</section>
+    <section class="stack"><label class="lbl" for="p-msg">Message (facultatif)</label><textarea class="field" id="p-msg" rows="3" maxlength="500" placeholder="On teste un échange pour notre carte d'automne ?"></textarea></section>
+    <div class="row"><button type="button" class="btn ghost" style="flex:1" data-act="close">Annuler</button><button class="btn primary" style="flex:1" ${mp.length?'':'disabled'}>Envoyer la proposition</button></div>
+  </form></div>`;
+}
+function profileModal() {
+  const b = me();
+  return `<div class="overlay" data-act="close-overlay"><form class="card modal" id="profileForm" role="dialog" aria-modal="true" aria-labelledby="prt">
+    <h2 id="prt" class="serif" style="font-size:18px">Mon commerce</h2>
+    <div class="row"><select class="field" id="pr-emoji" style="width:68px;font-size:20px;padding:6px" aria-label="Emoji">${[...new Set([b.emoji,...BEMO])].map(e=>`<option ${e===b.emoji?'selected':''}>${e}</option>`).join('')}</select>
+      <input class="field" id="pr-name" value="${esc(b.name)}" maxlength="80" aria-label="Nom"></div>
+    <input class="field" id="pr-kind" value="${esc(b.kind)}" placeholder="Type de commerce" aria-label="Type">
+    <div class="row"><button type="button" class="btn ghost" style="flex:1" data-act="close">Annuler</button><button class="btn primary" style="flex:1">Enregistrer</button></div>
+  </form></div>`;
+}
+
+/* ---------- actions ---------- */
+function addToStock(owner, src, qty) {
+  const ex = db.products.find(p => p.business_id===owner && p.name.toLowerCase()===src.name.toLowerCase() && p.unit===src.unit);
+  if (ex) { ex.quantity += qty; return; }
+  db.products.push({id:uid(),business_id:owner,emoji:src.emoji,name:src.name,category:src.category||'Alimentaire',quantity:qty,unit:src.unit,description:src.description||'',received:true,created_at:now()});
+}
+function accept(e) {
+  const o = db.products.find(p => p.id===e.offered_product_id), r = db.products.find(p => p.id===e.requested_product_id);
+  if (!o || o.quantity < e.offered_qty) return toast(`${biz(e.proposer_id)?.name} n'a plus assez de « ${e.offered_name} »`, 'error');
+  if (!r || r.quantity < e.requested_qty) return toast(`Stock insuffisant de « ${e.requested_name} »`, 'error');
+  o.quantity -= e.offered_qty; r.quantity -= e.requested_qty;
+  addToStock(e.receiver_id, o, e.offered_qty); addToStock(e.proposer_id, r, e.requested_qty);
+  db.products = db.products.filter(p => p.quantity > 0 || !p.received);
+  e.status = 'accepted'; e.decided_at = now();
+  save(); render(); toast('Échange conclu, les stocks ont été mis à jour');
+}
+const REPLIES = ['Bonjour ! Avec plaisir, on en parle.','Oui, ça peut nous intéresser 👍','Je regarde notre stock et je vous redis vite.','Parfait, passez quand vous voulez cette semaine.','Bonne idée ! On peut ajuster les quantités si besoin.'];
+function autoReply(to) {
+  const b = biz(to); if (!b?.demo || db.users.find(u=>u.id===db.session)?.id===to) return;
+  ui.typing = to; render();
+  setTimeout(() => {
+    const s = db.session;
+    db.messages.filter(m => m.sender_id===s && m.recipient_id===to).forEach(m => m.read_at = m.read_at || now());
+    db.messages.push({id:uid(),sender_id:to,recipient_id:s,body:REPLIES[Math.floor(Math.random()*REPLIES.length)],read_at:ui.chatWith===to&&db.tab==='messages'?now():null,created_at:now()});
+    ui.typing = null; save(); render();
+  }, 1600);
+}
+function openChat(id) {
+  ui.chatWith = id; db.tab = 'messages';
+  db.messages.filter(m => m.sender_id===id && m.recipient_id===db.session && !m.read_at).forEach(m => m.read_at = now());
+  save();
+}
+function login(id) { db.session = id; db.tab = 'vitrine'; Object.assign(ui,{chatWith:null,menu:false,adding:false,authErr:'',authInfo:''}); save(); render(); }
+
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]'); if (!el) { if (ui.menu) { ui.menu=false; render(); } return; }
+  const a = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+  if (a==='close-overlay' && ev.target!==el) return;
+  if (a!=='menu' && ui.menu) ui.menu = false;
+  switch (a) {
+    case 'mode': ui.authMode=v; ui.authErr=ui.authInfo=''; break;
+    case 'demo': return login(id);
+    case 'menu': ui.menu=!ui.menu; break;
+    case 'tab': db.tab=v; ui.chatWith=null; ui.confirm=null; save(); break;
+    case 'logout': db.session=null; ui.authMode='login'; save(); break;
+    case 'reset': db = seed(); save(); ui.authMode='login'; toast('Démo réinitialisée'); break;
+    case 'profile': ui.profile=true; break;
+    case 'close': case 'close-overlay': ui.propose=null; ui.profile=false; break;
+    case 'propose': ui.propose=id; break;
+    case 'chat': openChat(id); break;
+    case 'back': ui.chatWith=null; break;
+    case 'add-toggle': ui.adding=!ui.adding; ui.picker=false; break;
+    case 'picker': ui.picker=!ui.picker; break;
+    case 'emoji': ui.newEmoji=v; ui.picker=false; break;
+    case 'confirm': ui.confirm=id; break;
+    case 'keep': ui.confirm=null; break;
+    case 'del': db.products=db.products.filter(p=>p.id!==id); ui.confirm=null; save(); toast('Produit retiré du stock'); break;
+    case 'accept': return accept(db.exchanges.find(e=>e.id===id));
+    case 'refuse': case 'cancel': { const e=db.exchanges.find(x=>x.id===id); e.status=a==='refuse'?'refused':'cancelled'; e.decided_at=now(); save(); toast(a==='refuse'?'Proposition refusée':'Proposition annulée'); break; }
+    default: return;
+  }
+  render();
+});
+document.addEventListener('keydown', ev => { if (ev.key==='Escape' && (ui.propose||ui.profile||ui.menu)) { ui.propose=null; ui.profile=false; ui.menu=false; render(); } });
+document.addEventListener('input', ev => {
+  if (ev.target.id==='v-q') { ui.q=ev.target.value; render(); }
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id==='v-cat') { ui.cat=ev.target.value; render(); }
+});
+document.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const f = ev.target.id, val = i => document.getElementById(i)?.value ?? '';
+  if (f==='authForm') {
+    const email = val('a-email').trim().toLowerCase(), pw = val('a-pw');
+    ui.authErr = ui.authInfo = '';
+    if (!/^\S+@\S+\.\S+$/.test(email)) ui.authErr = 'Indiquez une adresse email valide.';
+    else if (ui.authMode==='login') {
+      const u = db.users.find(x => x.email===email);
+      if (!u || u.pw!==pw) ui.authErr = 'Email ou mot de passe incorrect.'; else return login(u.id);
+    } else if (ui.authMode==='signup') {
+      const name = val('a-name').trim();
+      if (name.length<2) ui.authErr = 'Indiquez le nom de votre commerce.';
+      else if (pw.length<6) ui.authErr = 'Le mot de passe doit faire au moins 6 caractères.';
+      else if (db.users.some(x=>x.email===email)) ui.authErr = 'Un compte existe déjà avec cet email.';
+      else { const id=uid(); db.users.push({email,pw,id}); db.businesses.push({id,name,emoji:val('a-emoji'),kind:val('a-kind')}); db.tab='stock'; save(); login(id); db.tab='stock'; save(); render(); return toast('Bienvenue ! Ajoutez vos premiers produits'); }
+    } else ui.authInfo = "Si un compte existe, un email de réinitialisation vient d'être envoyé.";
+    render(); return;
+  }
+  if (f==='addForm') {
+    const name = val('s-name').trim(), qty = Math.floor(Number(val('s-qty')));
+    if (!name || !(qty>0)) return toast('Indiquez un nom et une quantité supérieure à 0','error');
+    db.products.push({id:uid(),business_id:db.session,emoji:ui.newEmoji,name,category:val('s-cat'),quantity:qty,unit:val('s-unit').trim()||'unités',description:val('s-desc').trim(),received:false,created_at:now()});
+    ui.adding=false; ui.newEmoji=PEMO[0]; save(); render(); return toast('Produit ajouté au stock');
+  }
+  if (f==='proposeForm') {
+    const t = db.products.find(p=>p.id===ui.propose), o = db.products.find(p=>p.id===val('p-offer'));
+    const wq = Math.floor(Number(val('p-want'))), gq = Math.floor(Number(val('p-give')));
+    if (!o) return;
+    if (!(wq>=1 && wq<=t.quantity)) return toast(`Quantité demandée entre 1 et ${t.quantity}`,'error');
+    if (!(gq>=1 && gq<=o.quantity)) return toast(`Vous n'avez que ${o.quantity} ${o.unit} de « ${o.name} »`,'error');
+    db.exchanges.push({id:uid(),proposer_id:db.session,receiver_id:t.business_id,offered_product_id:o.id,offered_qty:gq,offered_name:o.name,offered_emoji:o.emoji,offered_unit:o.unit,requested_product_id:t.id,requested_qty:wq,requested_name:t.name,requested_emoji:t.emoji,requested_unit:t.unit,message:val('p-msg').trim(),status:'pending',created_at:now()});
+    ui.propose=null; save(); render(); return toast('Proposition envoyée !');
+  }
+  if (f==='profileForm') {
+    const b = me(), name = val('pr-name').trim();
+    if (name.length<2) return toast('Le nom doit faire au moins 2 caractères','error');
+    Object.assign(b,{name,emoji:val('pr-emoji'),kind:val('pr-kind').trim()}); ui.profile=false; save(); render(); return toast('Commerce mis à jour');
+  }
+  if (f==='msgForm') {
+    const body = val('m-text').trim(); if (!body) return;
+    const pe = db.exchanges.find(e => e.status==='pending' && [e.proposer_id,e.receiver_id].includes(ui.chatWith) && [e.proposer_id,e.receiver_id].includes(db.session));
+    db.messages.push({id:uid(),sender_id:db.session,recipient_id:ui.chatWith,exchange_id:pe?.id??null,body,read_at:null,created_at:now()});
+    save(); render(); document.getElementById('m-text')?.focus();
+    if (!db.messages.some(m=>m.sender_id===ui.chatWith&&m.recipient_id===db.session&&Date.now()-new Date(m.created_at)<20000)) autoReply(ui.chatWith);
+  }
+});
+addEventListener('storage', e => { if (e.key===KEY) { try { db = JSON.parse(e.newValue) || db } catch {} render(); } });
+render();
+}
+</script>
+</body>
+</html>
