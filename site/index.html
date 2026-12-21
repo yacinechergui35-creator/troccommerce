@@ -10,7 +10,18 @@
 <meta property="og:title" content="TrocCommerce">
 <meta property="og:description" content="Échangez vos produits avec les commerces de votre quartier, sans argent.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2323291f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 15l-8 8 8 8M14 23h28M42 49l8-8-8-8M50 41H22'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:url" content="https://troccommerce.vercel.app/">
+<meta property="og:image" content="https://troccommerce.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="TrocCommerce">
+<meta name="application-name" content="TrocCommerce">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -171,6 +182,83 @@ main>*+*{margin-top:16px}
 .biz-line{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:14px;color:rgba(35,41,31,.8)}
 @media(max-width:430px){.top{padding-inline:12px}.top .brand{display:none}.me{max-width:250px}.stat .v{font-size:21px}.stat{padding:10px}}
 .toast.at-top{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+
+/* ---- Logo ---- */
+.mark{display:block;flex:none}
+/* ---- Page d'accueil (visiteur) ---- */
+.land{min-height:100dvh;display:flex;flex-direction:column}
+.land-top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1080px;width:100%;margin:0 auto;padding:16px 20px calc(4px);padding-top:calc(16px + env(safe-area-inset-top))}
+.hero{display:grid;gap:28px;max-width:1080px;width:100%;margin:0 auto;padding:22px 20px 36px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.1fr .9fr;gap:56px;padding-top:44px;padding-bottom:64px}}
+.hero h1{font:700 clamp(30px,5.4vw,50px)/1.08 var(--serif);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--forest)}
+.hero .lead{font-size:17px;color:rgba(35,41,31,.8);margin-top:16px;max-width:520px}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px;font-size:15px}
+.ticks li{display:flex;gap:10px;align-items:flex-start}
+.ticks svg{color:var(--forest);flex:none;margin-top:1px}
+.hero form{width:100%;max-width:420px;padding:22px;justify-self:center}
+.hero form>*+*{margin-top:14px}
+@media(min-width:900px){.hero form{justify-self:end}}
+.sec{max-width:1080px;width:100%;margin:0 auto;padding:44px 20px}
+.sec>h2{font:600 clamp(24px,3.6vw,32px)/1.15 var(--serif);text-align:center}
+.sec>p.sub{text-align:center;color:var(--muted);margin:8px auto 0;max-width:560px}
+.band{background:var(--paper);border-block:1px solid var(--line)}
+.steps{display:grid;gap:14px;margin-top:28px;counter-reset:st}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{padding:20px;position:relative}
+.step .n{font:600 12px var(--mono);color:var(--gold);letter-spacing:.08em}
+.step h3{font:600 18px/1.25 var(--serif);margin:8px 0 6px}
+.step p{font-size:14.5px;color:rgba(35,41,31,.8)}
+.step .si{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(47,93,77,.1);color:var(--forest);margin-bottom:12px}
+.perks{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.perk{padding:18px}
+.perk .e{font-size:26px}
+.perk h3{font-size:16px;font-weight:600;margin:8px 0 4px}
+.perk p{font-size:14px;color:rgba(35,41,31,.78)}
+.faq{max-width:720px;margin:24px auto 0;display:grid;gap:10px}
+.faq details{padding:0}
+.faq summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{transition:transform .2s;flex:none;color:var(--muted)}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{padding:0 18px 16px;font-size:14.5px;color:rgba(35,41,31,.82)}
+.cta{text-align:center}
+.cta .btn{margin-top:18px}
+.site-foot{margin-top:auto;border-top:1px solid var(--line);padding:24px 20px calc(24px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted)}
+.site-foot .in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.site-foot a,.site-foot button{color:inherit;text-decoration:none;font-size:13px}
+.site-foot a:hover,.site-foot button:hover{color:var(--forest);text-decoration:underline}
+.app-foot{padding:28px 16px 8px;text-align:center;font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px}
+.app-foot a,.app-foot button{color:inherit;font-size:12.5px;text-decoration:none}
+.app-foot a:hover,.app-foot button:hover{color:var(--forest);text-decoration:underline}
+/* ---- Pages légales ---- */
+.doc{max-width:760px;margin:0 auto;padding:12px 20px 40px}
+.doc .card{padding:24px}
+.doc h1{font:700 clamp(26px,4vw,34px)/1.15 var(--serif);margin-bottom:6px}
+.doc h2{font:600 18px/1.3 var(--serif);margin:24px 0 8px}
+.doc p,.doc li{font-size:15px;color:rgba(35,41,31,.88)}
+.doc p+p{margin-top:8px}
+.doc ul{padding-left:20px;margin:8px 0}
+.doc .todo{background:var(--gold-soft);color:#6d4f12;border-radius:5px;padding:0 5px;font-weight:500}
+.doc-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+a.chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.chip[aria-current=page]{background:var(--ink);border-color:var(--ink);color:#fff}
+/* ---- Photos produits ---- */
+.ph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--sand);margin-bottom:12px}
+.thumb{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:var(--sand)}
+.photo-in{display:flex;align-items:center;gap:12px}
+.photo-in .prev{width:84px;height:84px;border-radius:10px;object-fit:cover;background:var(--sand);display:grid;place-items:center;flex:none;color:var(--muted);border:1px dashed var(--line);overflow:hidden}
+.photo-in .prev img{width:100%;height:100%;object-fit:cover}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+/* ---- Fiche commerce ---- */
+.biz-card{padding:20px}
+.biz-card .hd{display:flex;gap:14px;align-items:center}
+.biz-card h1{font:600 22px/1.2 var(--serif);overflow-wrap:anywhere}
+.wanted{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(243,231,198,.6);font-size:14.5px;overflow-wrap:anywhere;white-space:pre-line}
+.bizlink{color:inherit;text-align:left;text-decoration:none}
+.bizlink:hover{color:var(--forest);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -198,7 +286,19 @@ const PRODUCT_EMOJIS = ['📦','🫒','🍓','🍎','🥕','🧀','🥖','🍞',
 const BUSINESS_EMOJIS = ['🏪','🛒','🥖','🥐','🧀','☕','🍷','🌸','💐','🫒','🍕','🍽️','🥩','🐟','📚','✂️','💇','👗','🔧','🌿'];
 const BUSINESS_KINDS = ['Épicerie','Boulangerie','Café','Restaurant','Fromagerie','Caviste','Fleuriste','Boucherie','Primeur','Librairie','Coiffeur','Boutique','Autre commerce'];
 const STATUS_LABEL = {pending:'En attente',accepted:'Conclu',refused:'Refusé',cancelled:'Annulé'};
-const LIMITS = {name:80, unit:30, description:300, message:500, chat:2000, city:60, qty:1000000};
+const LIMITS = {name:80, unit:30, description:300, message:500, chat:2000, city:60, qty:1000000, wanted:300};
+/* Informations de l'éditeur du site, affichées dans les pages légales et le pied de page.
+   À COMPLÉTER avant la mise en ligne publique (une valeur vide s'affiche « à compléter »). */
+const SITE = {
+  name: 'TrocCommerce',
+  url: 'https://troccommerce.vercel.app',
+  editor: '',        // Nom et prénom, ou raison sociale (ex. « Yacine X, entrepreneur individuel »)
+  status: '',        // Statut et immatriculation (ex. « Micro-entreprise, SIRET 123 456 789 00012 »)
+  address: '',       // Adresse postale de l'éditeur
+  email: '',         // Email de contact (ex. contact@troccommerce.fr)
+  director: '',      // Directeur de la publication (souvent l'éditeur lui-même)
+  host: 'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis — vercel.com',
+};
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nowISO = () => new Date().toISOString();
@@ -253,7 +353,7 @@ class AppError extends Error {}
      auth      : currentUserId(), signUp({email,password,name,kind,emoji,city}), signIn(email,password),
                  signOut(), changePassword(oldPw,newPw), deleteAccount(password)
      lecture   : snapshot() → {businesses, products, exchanges, messages} visibles par l'utilisateur
-     commerce  : updateBusiness(patch)
+     commerce  : updateBusiness(patch), exportData()
      produits  : createProduct(data), updateProduct(id,patch), deleteProduct(id)
      échanges  : proposeExchange({requested_product_id,requested_qty,offered_product_id,offered_qty,message}),
                  acceptExchange(id), refuseExchange(id), cancelExchange(id)   (→ RPC Supabase)
@@ -277,7 +377,7 @@ class LocalBackend {
   }
   write() {
     try { localStorage.setItem(this.key, JSON.stringify(this.db)); }
-    catch { throw new AppError("Impossible d'enregistrer : l'espace de stockage du navigateur est plein ou bloqué (navigation privée ?)."); }
+    catch { this.db = this.read(); throw new AppError("Impossible d'enregistrer : l'espace de stockage du navigateur est plein ou bloqué (navigation privée ?). Essayez avec une photo plus petite ou sans photo."); }
     this.emit();
   }
   emit() { this.listeners.forEach(fn => { try { fn(); } catch (e) { console.error(e); } }); }
@@ -328,10 +428,19 @@ class LocalBackend {
     });
     localStorage.removeItem(this.sessionKey); this.emit();
   }
+  /* Droit d'accès / portabilité (RGPD) : toutes les données liées au compte connecté */
+  async exportData() {
+    const id = this.need(), db = this.read(), u = db.users.find(x => x.id === id);
+    return {exported_at: nowISO(), account: {email: u.email, created_at: u.created_at},
+      business: db.businesses.find(b => b.id === id),
+      products: db.products.filter(p => p.business_id === id),
+      exchanges: db.exchanges.filter(e => e.proposer_id === id || e.receiver_id === id),
+      messages: db.messages.filter(m => m.sender_id === id || m.recipient_id === id)};
+  }
   async snapshot() {
     const id = this.uid(), db = this.db;
     return {
-      businesses: db.businesses.map(({id, name, kind, emoji, city, description, created_at}) => ({id, name, kind, emoji, city, description, created_at})),
+      businesses: db.businesses.map(({id, name, kind, emoji, city, description, wanted, created_at}) => ({id, name, kind, emoji, city, description, wanted: wanted || '', created_at})),
       products: db.products.map(p => ({...p})),
       exchanges: db.exchanges.filter(e => e.proposer_id === id || e.receiver_id === id).map(e => ({...e})),
       messages: db.messages.filter(m => m.sender_id === id || m.recipient_id === id).map(m => ({...m})),
@@ -339,15 +448,15 @@ class LocalBackend {
   }
   async updateBusiness(patch) {
     const id = this.need();
-    this.tx(db => { Object.assign(db.businesses.find(b => b.id === id), pick(patch, ['name','kind','emoji','city','description'])); });
+    this.tx(db => { Object.assign(db.businesses.find(b => b.id === id), pick(patch, ['name','kind','emoji','city','description','wanted'])); });
   }
   async createProduct(data) {
     const id = this.need();
-    return this.tx(db => { const p = {id: uuid(), business_id: id, received_in_exchange: false, created_at: nowISO(), ...pick(data, ['emoji','name','category','quantity','unit','description'])}; db.products.push(p); return p.id; });
+    return this.tx(db => { const p = {id: uuid(), business_id: id, received_in_exchange: false, created_at: nowISO(), ...pick(data, ['emoji','name','category','quantity','unit','description','photo'])}; db.products.push(p); return p.id; });
   }
   async updateProduct(pid, patch) {
     const id = this.need();
-    this.tx(db => { const p = db.products.find(x => x.id === pid && x.business_id === id); if (!p) throw new AppError('Produit introuvable.'); Object.assign(p, pick(patch, ['emoji','name','category','quantity','unit','description'])); });
+    this.tx(db => { const p = db.products.find(x => x.id === pid && x.business_id === id); if (!p) throw new AppError('Produit introuvable.'); Object.assign(p, pick(patch, ['emoji','name','category','quantity','unit','description','photo'])); });
   }
   async deleteProduct(pid) {
     const id = this.need();
@@ -390,7 +499,7 @@ class LocalBackend {
       const credit = (owner, src, qty) => {
         const same = db.products.find(p => p.business_id === owner && normalize(p.name) === normalize(src.name) && normalize(p.unit) === normalize(src.unit));
         if (same) same.quantity += qty;
-        else db.products.push({id: uuid(), business_id: owner, emoji: src.emoji, name: src.name, category: src.category, quantity: qty, unit: src.unit, description: src.description, received_in_exchange: true, created_at: nowISO()});
+        else db.products.push({id: uuid(), business_id: owner, emoji: src.emoji, name: src.name, category: src.category, quantity: qty, unit: src.unit, description: src.description, photo: src.photo || '', received_in_exchange: true, created_at: nowISO()});
       };
       credit(e.receiver_id, o, e.offered_qty); credit(e.proposer_id, r, e.requested_qty);
       e.status = 'accepted'; e.decided_at = nowISO();
@@ -451,6 +560,11 @@ const ic = {
   eye: s => I('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', s),
   pin: s => I('<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/>', s),
   history: s => I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>', s),
+  camera: s => I('<path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/>', s),
+  download: s => I('<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>', s),
+  doc: s => I('<path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/>', s),
+  phone: s => I('<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>', s),
+  shield: s => I('<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9 12 2 2 4-4"/>', s),
 };
 
 const S = {uid: null, data: {businesses: [], products: [], exchanges: [], messages: []}};
@@ -466,7 +580,7 @@ const pendingIn = () => S.data.exchanges.filter(e => e.receiver_id === S.uid && 
 const unreadCount = () => S.data.messages.filter(m => m.recipient_id === S.uid && !m.read_at).length;
 
 /* Routage par ancre (#/vitrine…) : le bouton Retour du téléphone fonctionne */
-const ROUTES = ['vitrine', 'stock', 'echanges', 'messages'];
+const ROUTES = ['vitrine', 'stock', 'echanges', 'messages', 'commerce', 'legal'];
 function route() {
   const [, page = 'vitrine', arg = null] = location.hash.split('/');
   return {page: ROUTES.includes(page) ? page : 'vitrine', arg: arg ? decodeURIComponent(arg) : null};
@@ -501,24 +615,44 @@ function render() {
   const keep = {};
   root.querySelectorAll('input[id]:not([data-ctl]),textarea[id]:not([data-ctl]),select[id]:not([data-ctl])').forEach(el => { keep[el.id] = el.type === 'checkbox' ? el.checked : el.value; });
   const msgs = $('.msgs'), atBottom = !msgs || msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 60;
-  root.innerHTML = S.uid && me() ? shell() : authView();
+  const r = route();
+  root.innerHTML = r.page === 'legal' ? legalPage(r.arg) : S.uid && me() ? shell() : authView();
   for (const [id, v] of Object.entries(keep)) { const el = document.getElementById(id); if (el && !el.dataset.ctl) { if (el.type === 'checkbox') el.checked = v; else el.value = v; } }
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus({preventScroll: true}); try { if (sel) el.setSelectionRange(sel[0], sel[1]); } catch {} } }
   const m = $('.msgs'); if (m && atBottom) m.scrollTop = m.scrollHeight;
   const t = $('#m-text'); if (t) autoGrow(t);
-  document.title = S.uid && me() ? `${({vitrine:'Vitrine',stock:'Mon stock',echanges:'Échanges',messages:'Messages'})[route().page]} · TrocCommerce` : 'TrocCommerce · Le troc entre commerces de quartier';
+  document.title = r.page === 'legal' ? `${(LEGAL[r.arg] || LEGAL.mentions).title} · TrocCommerce`
+    : S.uid && me() ? `${r.page === 'commerce' ? (biz(r.arg)?.name || 'Commerce') : ({vitrine:'Vitrine',stock:'Mon stock',echanges:'Échanges',messages:'Messages'})[r.page]} · TrocCommerce`
+    : 'TrocCommerce · Le troc entre commerces de quartier';
 }
-const logo = (size = 40) => `<span class="logo" style="width:${size}px;height:${size}px">${ic.swap(Math.round(size * .48))}</span>`;
+/* Logo officiel : mêmes tracés que icon.svg / favicon */
+const MARK = '<rect width="64" height="64" rx="15" fill="#2f5d4d"/><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M41 13l9 9-9 9" stroke="#fff"/><path d="M50 22H22a8 8 0 0 0-8 8" stroke="#fff"/><path d="M23 51l-9-9 9-9" stroke="#e7b75a"/><path d="M14 42h28a8 8 0 0 0 8-8" stroke="#e7b75a"/></g>';
+const logo = (size = 40) => `<svg class="mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">${MARK}</svg>`;
+const brand = (size = 40, fs = 20) => `<span class="row" style="gap:10px">${logo(size)}<span class="brand" style="font-size:${fs}px">Troc<b>Commerce</b></span></span>`;
 const avatar = (b, size = 32) => `<span class="av" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .55)}px" aria-hidden="true">${esc(b?.emoji || '🏪')}</span>`;
 const pwField = (id, label, auto, hint = '') => `<div><label class="lbl" for="${id}">${label}</label><div class="pw"><input class="field" id="${id}" type="password" autocomplete="${auto}" ${hint ? `aria-describedby="${id}-h"` : ''}><button type="button" class="icon-btn" data-act="pw-toggle" data-v="${id}" aria-label="Afficher le mot de passe">${ic.eye(18)}</button></div>${hint ? `<p class="hint" id="${id}-h">${hint}</p>` : ''}</div>`;
 
 function authView() {
   const signup = ui.authMode === 'signup';
-  return `<div class="auth">
-    <div class="row" style="gap:10px;margin-bottom:10px">${logo(46)}<span class="brand" style="font-size:26px;display:inline">Troc<b>Commerce</b></span></div>
-    <p class="muted" style="font-size:15px;margin-bottom:26px;text-align:center;max-width:320px">Échangez vos produits avec les commerces de votre quartier, sans argent.</p>
+  const step = (n, icon, t, p) => `<div class="card step"><div class="si">${icon}</div><div class="n">ÉTAPE ${n}</div><h3>${t}</h3><p>${p}</p></div>`;
+  const perk = (e, t, p) => `<div class="card perk"><div class="e" aria-hidden="true">${e}</div><h3>${t}</h3><p>${p}</p></div>`;
+  const faq = (q, a) => `<details class="card"><summary>${q}${ic.chev(18)}</summary><p>${a}</p></details>`;
+  return `<div class="land">
+  <header class="land-top">${brand(40, 21)}
+    <button class="btn ghost sm" data-act="start" data-v="${signup ? 'login' : 'signup'}">${signup ? 'Se connecter' : "S'inscrire"}</button></header>
+  <section class="hero">
+    <div>
+      <span class="tag" style="background:var(--gold-soft);border-color:rgba(184,137,47,.5);color:var(--gold)">Troc entre professionnels</span>
+      <h1 style="margin-top:14px">Échangez vos produits avec les commerces <em>de votre quartier</em>, sans argent.</h1>
+      <p class="lead">Un surplus de farine, des fleurs à écouler, des bocaux en trop ? Publiez votre stock, trouvez ce qu'il vous manque chez vos voisins et concluez l'échange en quelques clics.</p>
+      <ul class="ticks">
+        <li>${ic.checkc(19)}<span>Aucune transaction d'argent : on échange produit contre produit.</span></li>
+        <li>${ic.checkc(19)}<span>Les stocks des deux commerces se mettent à jour automatiquement.</span></li>
+        <li>${ic.checkc(19)}<span>Une messagerie intégrée pour négocier en direct.</span></li>
+      </ul>
+    </div>
     <form class="card" id="authForm" novalidate>
-      <h1 class="serif" style="font-size:21px">${signup ? 'Inscrire mon commerce' : 'Connexion'}</h1>
+      <h2 class="serif" style="font-size:21px">${signup ? 'Inscrire mon commerce' : 'Connexion'}</h2>
       ${signup ? `
         <div><label class="lbl" for="a-name">Nom du commerce</label>
           <div class="row"><select class="field emoji-sel" id="a-emoji" aria-label="Emoji du commerce">${BUSINESS_EMOJIS.map(e => `<option>${e}</option>`).join('')}</select>
@@ -530,41 +664,78 @@ function authView() {
       <div><label class="lbl" for="a-email">Email</label><input class="field" id="a-email" type="email" inputmode="email" autocomplete="email" placeholder="contact@moncommerce.fr" required></div>
       ${pwField('a-pw', 'Mot de passe', signup ? 'new-password' : 'current-password', signup ? '8 caractères minimum.' : '')}
       ${signup ? `${pwField('a-pw2', 'Confirmer le mot de passe', 'new-password')}
-        <label class="check"><input type="checkbox" id="a-terms"><span>J'accepte que TrocCommerce enregistre les informations de mon commerce pour permettre les échanges.</span></label>` : ''}
+        <label class="check"><input type="checkbox" id="a-terms"><span>J'accepte les <a class="link" href="#/legal/cgu">conditions d'utilisation</a> et la <a class="link" href="#/legal/confidentialite">politique de confidentialité</a>.</span></label>` : ''}
       ${ui.authErr ? `<p class="err-t" role="alert">${esc(ui.authErr)}</p>` : ''}
       <button class="btn primary w100" ${ui.busy ? 'disabled' : ''}>${signup ? 'Créer mon compte' : 'Se connecter'}</button>
       <p style="font-size:14px;text-align:center" class="muted">${signup
         ? `Déjà inscrit ? <button type="button" class="link" data-act="mode" data-v="login">Se connecter</button>`
         : `Pas encore de compte ? <button type="button" class="link" data-act="mode" data-v="signup">Inscrire mon commerce</button>`}</p>
     </form>
-    <p class="legal">© ${new Date().getFullYear()} TrocCommerce · Le troc entre commerces de quartier</p>
+  </section>
+  <section class="band"><div class="sec">
+    <h2>Comment ça marche</h2><p class="sub">Trois étapes, et votre surplus devient ce dont vous avez besoin.</p>
+    <div class="steps">
+      ${step(1, ic.boxes(22), 'Publiez votre stock', 'Ajoutez les produits que vous pouvez échanger, avec une photo, la quantité et une courte description.')}
+      ${step(2, ic.swap(22), 'Proposez un échange', 'Parcourez la vitrine des commerces voisins et proposez ce que vous donnez contre ce que vous voulez.')}
+      ${step(3, ic.checkc(22), 'Concluez en confiance', "L'autre commerce accepte ou refuse. Une fois accepté, les deux stocks sont mis à jour et vous organisez la remise.")}
+    </div></div></section>
+  <section class="sec">
+    <h2>Pourquoi TrocCommerce&nbsp;?</h2>
+    <div class="perks">
+      ${perk('💶', 'Préservez votre trésorerie', 'Obtenez ce qui vous manque sans dépenser : vos invendus deviennent une monnaie d\'échange.')}
+      ${perk('♻️', 'Moins de gaspillage', 'Les produits proches de leur date ou en surplus trouvent preneur au lieu de finir à la poubelle.')}
+      ${perk('🤝', 'Un réseau de voisins', 'Faites connaissance avec les commerçants du quartier et créez des partenariats durables.')}
+      ${perk('📱', 'Simple sur mobile', "Utilisable depuis votre téléphone, installable comme une application, sans rien télécharger d'un store.")}
+    </div></section>
+  <section class="band"><div class="sec">
+    <h2>Questions fréquentes</h2>
+    <div class="faq">
+      ${faq('Qui peut utiliser TrocCommerce ?', 'Tous les commerces de proximité : épiceries, boulangeries, cafés, restaurants, fleuristes, cavistes, boutiques… Il suffit de créer un compte pour votre commerce.')}
+      ${faq('Comment est fixée la valeur d\'un échange ?', 'C\'est vous qui décidez : vous choisissez les quantités données et demandées. L\'autre commerce est libre d\'accepter, de refuser ou d\'en discuter avec vous par message.')}
+      ${faq('Que se passe-t-il quand un échange est accepté ?', 'Les quantités sont retirées et ajoutées automatiquement dans les deux stocks. Le produit reçu apparaît dans votre stock avec la mention « Reçu en échange ». Il ne reste qu\'à organiser la remise entre vous.')}
+      ${faq('Puis-je annuler une proposition ?', 'Oui, tant qu\'elle n\'a pas été acceptée. Vous la retrouvez dans l\'onglet Échanges, rubrique « Propositions envoyées ».')}
+      ${faq('Mes données sont-elles protégées ?', 'Votre mot de passe n\'est jamais enregistré en clair. Vous pouvez télécharger vos données ou supprimer votre compte à tout moment depuis le menu. Détails dans la <a class="link" href="#/legal/confidentialite">politique de confidentialité</a>.')}
+    </div></div></section>
+  <section class="sec cta"><h2>Prêt à faire votre premier troc&nbsp;?</h2><p class="sub">L'inscription prend moins d'une minute.</p>
+    <button class="btn primary" data-act="start" data-v="signup">${ic.plus(15)} Inscrire mon commerce</button></section>
+  ${siteFooter()}
   </div>`;
 }
+function siteFooter() {
+  return `<footer class="site-foot"><div class="in"><span class="row" style="gap:8px">${logo(22)}<span>© ${new Date().getFullYear()} TrocCommerce · Le troc entre commerces de quartier</span></span>
+    <nav aria-label="Informations légales"><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgu">Conditions d'utilisation</a><a href="#/legal/confidentialite">Confidentialité</a>${SITE.email ? `<a href="mailto:${esc(SITE.email)}">Contact</a>` : ''}${installBtn()}</nav></div></footer>`;
+}
+const installBtn = () => deferredInstall ? `<button type="button" data-act="install">Installer l'application</button>` : '';
 
 function shell() {
   const b = me(), {page, arg} = route();
   const pin = pendingIn().length, unread = unreadCount();
   const tabs = [['vitrine', 'Vitrine', ic.store(20)], ['stock', 'Mon stock', ic.boxes(20)], ['echanges', 'Échanges', ic.swap(20), pin], ['messages', 'Messages', ic.chat(20), unread]];
-  const body = page === 'stock' ? stockView() : page === 'echanges' ? exchangesView() : page === 'messages' ? (arg ? threadView(arg) : messagesView()) : vitrineView();
+  const body = page === 'stock' ? stockView() : page === 'echanges' ? exchangesView() : page === 'messages' ? (arg ? threadView(arg) : messagesView()) : page === 'commerce' ? bizView(arg) : vitrineView();
+  const cur = page === 'commerce' ? 'vitrine' : page;
   return `<div class="app">
   <header class="bar">
     <div class="top">
-      <a href="#/vitrine" class="row" style="gap:10px;color:inherit;text-decoration:none" aria-label="TrocCommerce, accueil">${logo()}<span class="brand">Troc<b>Commerce</b></span></a>
+      <a href="#/vitrine" style="color:inherit;text-decoration:none" aria-label="TrocCommerce, accueil">${brand()}</a>
       <div style="position:relative">
         <button class="me" data-act="menu" aria-haspopup="menu" aria-expanded="${ui.menu}" aria-label="Menu de ${esc(b.name)}">${avatar(b, 32)}<span class="n">${esc(b.name)}</span><span class="muted none">${ic.chev(16)}</span></button>
         ${ui.menu ? `<div class="card menu" role="menu">
           <div style="padding:8px 12px 6px"><div style="font-weight:600" class="ell">${esc(b.name)}</div><div class="muted" style="font-size:12.5px">${esc(b.kind)}${b.city ? ' · ' + esc(b.city) : ''}</div></div>
           <hr>
-          <button role="menuitem" data-act="open-profile">${ic.user(16)} Mon commerce</button>
+          <button role="menuitem" data-act="biz" data-id="${esc(b.id)}">${ic.store(16)} Voir ma fiche publique</button>
+          <button role="menuitem" data-act="open-profile">${ic.user(16)} Modifier mon commerce</button>
           <button role="menuitem" data-act="open-password">${ic.lock(16)} Changer le mot de passe</button>
+          <button role="menuitem" data-act="export">${ic.download(16)} Télécharger mes données</button>
+          ${deferredInstall ? `<button role="menuitem" data-act="install">${ic.phone(16)} Installer l'application</button>` : ''}
           <hr>
           <button role="menuitem" data-act="logout">${ic.out(16)} Se déconnecter</button>
         </div>` : ''}
       </div>
     </div>
   </header>
-  <nav class="tabs" aria-label="Navigation principale"><div class="in">${tabs.map(([id, l, i, c]) => `<a class="tab" href="#/${id}" ${page === id ? 'aria-current="page"' : ''}>${i}<span>${l}</span>${c ? `<span class="cnt" aria-label="${c} nouveau${c > 1 ? 'x' : ''}">${c > 99 ? '99+' : c}</span>` : ''}</a>`).join('')}</div></nav>
+  <nav class="tabs" aria-label="Navigation principale"><div class="in">${tabs.map(([id, l, i, c]) => `<a class="tab" href="#/${id}" ${cur === id ? 'aria-current="page"' : ''}>${i}<span>${l}</span>${c ? `<span class="cnt" aria-label="${c} nouveau${c > 1 ? 'x' : ''}">${c > 99 ? '99+' : c}</span>` : ''}</a>`).join('')}</div></nav>
   <main id="main">${body}</main>
+  ${page === 'messages' && arg ? '' : `<footer class="app-foot"><span>© ${new Date().getFullYear()} TrocCommerce</span><a href="#/legal/mentions">Mentions légales</a><a href="#/legal/cgu">CGU</a><a href="#/legal/confidentialite">Confidentialité</a>${SITE.email ? `<a href="mailto:${esc(SITE.email)}">Contact</a>` : ''}</footer>`}
   ${modalView()}
   </div>`;
 }
@@ -594,20 +765,21 @@ function vitrineView() {
       ? (others.length
         ? empty(ic.search(26), 'Aucun résultat', 'Aucun produit ne correspond à votre recherche.', `<br><button class="btn ghost sm" data-act="clear-filters">Effacer les filtres</button>`)
         : empty(ic.store(28), 'La vitrine est encore vide', "Aucun autre commerce n'a publié de produit pour le moment. Ajoutez votre stock et invitez vos voisins commerçants à s'inscrire !", `<br><a class="btn dark" href="#/stock">${ic.plus(15)} Ajouter mes produits</a>`))
-      : items.map(productCard).join('')}
+      : items.map(p => productCard(p)).join('')}
   </div>`;
 }
-function productCard(p) {
+function productCard(p, own = false) {
   const b = biz(p.business_id);
   return `<article class="card item">
-    <div class="row top-al" style="gap:12px"><div class="emo" aria-hidden="true">${esc(p.emoji)}</div>
+    ${p.photo ? `<img class="ph" src="${esc(p.photo)}" alt="Photo : ${esc(p.name)}" loading="lazy">` : ''}
+    <div class="row top-al" style="gap:12px">${p.photo ? '' : `<div class="emo" aria-hidden="true">${esc(p.emoji)}</div>`}
       <div class="grow"><div class="row between top-al">
-        <div><h3>${esc(p.name)}</h3><div class="biz-line">${avatar(b, 22)}<span class="ell">${esc(b.name)}</span>${b.city ? `<span class="muted none" style="font-size:12.5px">· ${esc(b.city)}</span>` : ''}</div></div>
+        <div><h3>${p.photo ? `<span aria-hidden="true">${esc(p.emoji)}</span> ` : ''}${esc(p.name)}</h3><div class="biz-line">${avatar(b, 22)}<button class="bizlink ell" data-act="biz" data-id="${esc(b.id)}">${esc(b.name)}</button>${b.city ? `<span class="muted none" style="font-size:12.5px">· ${esc(b.city)}</span>` : ''}</div></div>
         <span class="tag none">${esc(p.category)}</span></div></div></div>
     ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ''}
     <div class="row between foot"><span class="mono" style="font-size:12.5px;color:rgba(35,41,31,.8)">${p.quantity} ${esc(p.unit)} dispo.</span>
-      <div class="row" style="gap:6px"><button class="btn ghost" style="padding:8px 11px" data-act="chat" data-id="${esc(b.id)}" aria-label="Écrire à ${esc(b.name)}" title="Écrire à ${esc(b.name)}">${ic.chat(17)}</button>
-      <button class="btn primary" data-act="propose" data-id="${esc(p.id)}">${ic.swap(16)} Proposer un échange</button></div></div>
+      ${own ? '' : `<div class="row" style="gap:6px"><button class="btn ghost" style="padding:8px 11px" data-act="chat" data-id="${esc(b.id)}" aria-label="Écrire à ${esc(b.name)}" title="Écrire à ${esc(b.name)}">${ic.chat(17)}</button>
+      <button class="btn primary" data-act="propose" data-id="${esc(p.id)}">${ic.swap(16)} Proposer un échange</button></div>`}</div>
   </article>`;
 }
 
@@ -620,7 +792,7 @@ function stockView() {
   <div class="stack">
     ${list.length === 0 ? empty(ic.boxes(28), 'Votre stock est vide', 'Ajoutez les produits que vous souhaitez échanger : ils apparaîtront dans la vitrine des autres commerces.', `<br><button class="btn primary" data-act="new-product">${ic.plus(15)} Ajouter mon premier produit</button>`) : ''}
     ${list.map(p => { const k = lockedQty(p.id); return `<article class="card item">
-      <div class="row top-al" style="gap:12px"><div class="emo" aria-hidden="true">${esc(p.emoji)}</div>
+      <div class="row top-al" style="gap:12px">${p.photo ? `<img class="thumb" src="${esc(p.photo)}" alt="">` : `<div class="emo" aria-hidden="true">${esc(p.emoji)}</div>`}
       <div class="grow"><div class="row between top-al"><h3>${esc(p.name)}</h3>
         <div class="row none" style="gap:2px;margin:-8px -8px 0 0"><button class="icon-btn" data-act="edit-product" data-id="${esc(p.id)}" aria-label="Modifier ${esc(p.name)}" title="Modifier">${ic.edit(17)}</button><button class="icon-btn" style="color:var(--danger)" data-act="delete-product" data-id="${esc(p.id)}" aria-label="Supprimer ${esc(p.name)}" title="Supprimer">${ic.trash(17)}</button></div></div>
         <div class="row wrap" style="gap:6px;margin-top:4px"><span class="tag">${esc(p.category)}</span>${p.received_in_exchange ? `<span class="tag st-pending">Reçu en échange</span>` : ''}</div>
@@ -657,7 +829,7 @@ function ticket(e) {
   }
   const cls = pend && incoming ? 'pend-in' : e.status === 'accepted' ? 'acc' : !pend ? 'off' : '';
   return `<article class="card item ticket ${cls}">
-    <div class="row between"><div class="row" style="min-width:0">${avatar(o, 30)}<div style="min-width:0"><div class="ell" style="font-size:15.5px;font-weight:500">${esc(o?.name ?? 'Commerce supprimé')}</div><div class="mono muted" style="font-size:11px">${pend ? fmtShort(e.created_at) : `${STATUS_LABEL[e.status]} · ${fmtShort(e.decided_at || e.created_at)}`}</div></div></div>
+    <div class="row between"><div class="row" style="min-width:0">${avatar(o, 30)}<div style="min-width:0"><div class="ell" style="font-size:15.5px;font-weight:500">${o ? `<button class="bizlink" data-act="biz" data-id="${esc(o.id)}">${esc(o.name)}</button>` : 'Commerce supprimé'}</div><div class="mono muted" style="font-size:11px">${pend ? fmtShort(e.created_at) : `${STATUS_LABEL[e.status]} · ${fmtShort(e.decided_at || e.created_at)}`}</div></div></div>
       <div class="row none" style="gap:2px">${o ? `<button class="icon-btn" data-act="chat" data-id="${esc(o.id)}" aria-label="Discuter avec ${esc(o.name)}" title="Discuter">${ic.chat(17)}</button>` : ''}<span class="tag st-${e.status}">${STATUS_LABEL[e.status]}</span></div></div>
     ${line(incoming ? 'Ils vous donnent' : 'Vous donnez', e.offered_emoji, e.offered_name, e.offered_qty, e.offered_unit)}
     <div class="perf"></div>
@@ -699,7 +871,7 @@ function threadView(id) {
   let lastDay = '';
   return `<div class="card thread">
     <div class="thead"><a class="icon-btn" href="#/messages" aria-label="Retour aux conversations">${ic.back()}</a>${avatar(o, 38)}
-      <div style="min-width:0"><div class="ell" style="font-weight:600">${esc(o.name)}</div><div class="muted ell" style="font-size:12.5px">${esc(o.kind)}${o.city ? ' · ' + esc(o.city) : ''}</div></div></div>
+      <div style="min-width:0"><div class="ell" style="font-weight:600"><button class="bizlink" data-act="biz" data-id="${esc(o.id)}">${esc(o.name)}</button></div><div class="muted ell" style="font-size:12.5px">${esc(o.kind)}${o.city ? ' · ' + esc(o.city) : ''}</div></div></div>
     ${pe.length ? `<div class="ongoing">${pe.length > 1 ? `${pe.length} échanges en cours` : `Échange en cours : ${esc(pe[0].offered_emoji)} ${pe[0].offered_qty} ${esc(pe[0].offered_name)} ⇄ ${esc(pe[0].requested_emoji)} ${pe[0].requested_qty} ${esc(pe[0].requested_name)}`} · <button data-act="goto" data-v="echanges">Voir</button></div>` : ''}
     <div class="msgs" role="log" aria-live="polite" aria-label="Messages avec ${esc(o.name)}">
       ${msgs.length === 0 ? `<div style="margin:auto;text-align:center;max-width:260px" class="muted"><div style="display:flex;justify-content:center;margin-bottom:8px">${ic.chat(24)}</div>Dites bonjour à ${esc(o.name)} et négociez votre échange.</div>` : ''}
@@ -708,6 +880,76 @@ function threadView(id) {
     </div>
     <form class="compose" id="msgForm"><textarea class="field" id="m-text" rows="1" placeholder="Votre message…" maxlength="${LIMITS.chat}" aria-label="Votre message" autocomplete="off" enterkeyhint="send"></textarea><button class="btn primary none" style="padding:8px 13px;min-height:44px" aria-label="Envoyer">${ic.send()}</button></form>
   </div>`;
+}
+
+function bizView(id) {
+  const b = biz(id);
+  if (!b) return empty(ic.store(28), 'Commerce introuvable', "Ce commerce n'existe plus ou a supprimé son compte.", `<br><a class="btn ghost" href="#/vitrine">Retour à la vitrine</a>`);
+  const mine = b.id === S.uid;
+  const prods = S.data.products.filter(p => p.business_id === b.id && p.quantity > 0).sort((x, y) => y.created_at.localeCompare(x.created_at));
+  const done = S.data.exchanges.filter(e => e.status === 'accepted' && (mine || [e.proposer_id, e.receiver_id].includes(b.id))).length;
+  const since = new Date(b.created_at).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'});
+  return `<div class="row" style="gap:4px;margin-left:-8px"><button class="icon-btn" data-act="back" aria-label="Retour">${ic.back()}</button><span class="muted" style="font-size:14px">${mine ? 'Votre fiche, telle que les autres commerces la voient' : 'Fiche commerce'}</span></div>
+  <section class="card biz-card">
+    <div class="hd">${avatar(b, 64)}<div style="min-width:0"><h1>${esc(b.name)}</h1>
+      <div class="muted" style="font-size:14px;margin-top:2px">${esc(b.kind)}${b.city ? ` · ${ic.pin(13)} ${esc(b.city)}` : ''}</div>
+      <div class="mono muted" style="font-size:11.5px;margin-top:4px">Membre depuis ${esc(since)}${mine ? ` · ${plural(done, 'échange conclu', 'échanges conclus')}` : ''}</div></div></div>
+    ${b.description ? `<p class="desc" style="margin-top:14px">${esc(b.description)}</p>` : ''}
+    ${b.wanted ? `<div class="wanted"><div class="lbl" style="color:var(--gold)">Recherche en échange</div>${esc(b.wanted)}</div>` : ''}
+    ${!b.description && !b.wanted && mine ? `<p class="hint" style="margin-top:12px">Ajoutez une présentation et ce que vous recherchez : les autres commerces sauront quoi vous proposer.</p>` : ''}
+    <div class="row wrap" style="margin-top:16px">${mine
+      ? `<button class="btn dark" data-act="open-profile">${ic.edit(15)} Modifier ma fiche</button>`
+      : `<button class="btn primary" data-act="chat" data-id="${esc(b.id)}">${ic.chat(16)} Écrire à ${esc(b.name)}</button>`}</div>
+  </section>
+  <h2 class="h2">${ic.boxes()} ${mine ? 'Mes produits disponibles' : 'Produits disponibles'} <span class="badge">${prods.length}</span></h2>
+  <div class="stack">${prods.length ? prods.map(p => productCard(p, mine)).join('') : `<div class="card empty" style="padding:22px">${mine ? 'Aucun produit disponible. <a class="link" href="#/stock">Ajoutez votre stock</a>.' : "Ce commerce n'a aucun produit disponible pour le moment."}</div>`}</div>`;
+}
+
+/* ---------- Pages légales ---------- */
+const fill = (v, label) => v ? esc(v) : `<span class="todo">${label} — à compléter</span>`;
+const LEGAL = {
+  mentions: {title: 'Mentions légales', body: () => `
+    <p>Conformément aux articles 6-III et 19 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN), voici les informations relatives au site ${esc(SITE.name)} (${esc(SITE.url)}).</p>
+    <h2>Éditeur du site</h2>
+    <p>${fill(SITE.editor, 'Nom ou raison sociale')}<br>${fill(SITE.status, 'Statut et numéro SIRET')}<br>${fill(SITE.address, 'Adresse')}<br>Email : ${SITE.email ? `<a class="link" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : fill('', 'Email de contact')}</p>
+    <h2>Directeur de la publication</h2><p>${fill(SITE.director || SITE.editor, 'Nom du directeur de la publication')}</p>
+    <h2>Hébergement</h2><p>${esc(SITE.host)}</p>
+    <h2>Propriété intellectuelle</h2><p>Le nom TrocCommerce, son logo et l'ensemble des éléments du site (textes, interface, code) sont protégés. Toute reproduction sans autorisation est interdite. Les contenus publiés par les commerces (noms, descriptions, photos) restent la propriété de leurs auteurs.</p>
+    <h2>Contact</h2><p>Pour toute question ou pour signaler un contenu, écrivez à ${SITE.email ? `<a class="link" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : fill('', "l'email de contact")}.</p>`},
+  cgu: {title: "Conditions générales d'utilisation", body: () => `
+    <p>Les présentes conditions encadrent l'utilisation de ${esc(SITE.name)}. En créant un compte, vous les acceptez.</p>
+    <h2>1. Objet</h2><p>${esc(SITE.name)} met en relation des commerces de proximité qui souhaitent échanger des produits entre eux, sans contrepartie financière. ${esc(SITE.name)} fournit l'outil de mise en relation mais n'est pas partie aux échanges.</p>
+    <h2>2. Compte</h2><p>Le compte est réservé aux professionnels (commerces, artisans, restaurateurs…). Vous vous engagez à fournir des informations exactes et à garder votre mot de passe confidentiel. Vous êtes responsable de l'activité réalisée depuis votre compte.</p>
+    <h2>3. Produits proposés</h2><p>Vous garantissez que les produits publiés vous appartiennent, sont conformes à la réglementation (hygiène, dates limites, étiquetage) et décrits de façon honnête. Sont interdits notamment : produits dangereux, contrefaits, périmés, médicaments, armes, tabac, et tout produit dont la vente ou la cession est réglementée sans les autorisations requises.</p>
+    <h2>4. Échanges</h2><p>Une proposition engage son auteur tant qu'elle n'est pas annulée. Une fois acceptée, les quantités sont mises à jour dans les deux stocks et les commerces organisent librement la remise des produits. Les commerces restent seuls responsables de la qualité, de la conformité et des obligations comptables et fiscales liées à leurs échanges.</p>
+    <h2>5. Messagerie</h2><p>La messagerie sert à organiser les échanges. Les messages insultants, publicitaires ou illicites sont interdits.</p>
+    <h2>6. Suspension et suppression</h2><p>Vous pouvez supprimer votre compte à tout moment depuis « Modifier mon commerce ». ${esc(SITE.name)} peut suspendre un compte qui ne respecte pas ces conditions.</p>
+    <h2>7. Responsabilité</h2><p>Le service est fourni « en l'état ». ${esc(SITE.name)} ne garantit pas l'issue des échanges et ne saurait être tenu responsable des litiges entre commerces, qu'il les invite à régler à l'amiable.</p>
+    <h2>8. Droit applicable</h2><p>Ces conditions sont soumises au droit français. Elles peuvent évoluer ; la version en vigueur est celle publiée sur cette page.</p>`},
+  confidentialite: {title: 'Politique de confidentialité', body: () => `
+    <p>Cette politique explique quelles données ${esc(SITE.name)} traite et quels sont vos droits, conformément au Règlement général sur la protection des données (RGPD).</p>
+    <h2>Responsable du traitement</h2><p>${fill(SITE.editor, "Nom de l'éditeur")} — ${SITE.email ? `<a class="link" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : fill('', 'Email de contact')}</p>
+    <h2>Données traitées</h2><ul>
+      <li>Compte : adresse email et mot de passe (enregistré uniquement sous forme chiffrée, jamais en clair) ;</li>
+      <li>Commerce : nom, type, ville ou quartier, présentation, ce que vous recherchez ;</li>
+      <li>Stock : produits, quantités, descriptions et photos que vous publiez ;</li>
+      <li>Activité : propositions d'échange et messages échangés avec les autres commerces.</li></ul>
+    <h2>Finalité et base légale</h2><p>Ces données servent uniquement à faire fonctionner le service (exécution des conditions d'utilisation). Elles ne sont ni vendues, ni utilisées à des fins publicitaires.</p>
+    <h2>Où sont stockées les données ?</h2><p>Dans la version actuelle, les données sont enregistrées dans le stockage local de votre navigateur (localStorage), sur votre appareil. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience. Les polices de caractères sont chargées depuis Google Fonts.</p>
+    <h2>Durée de conservation</h2><p>Les données sont conservées tant que votre compte existe. La suppression du compte efface votre commerce, votre stock, vos échanges et vos messages.</p>
+    <h2>Vos droits</h2><p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de portabilité et d'opposition. Depuis le menu de votre compte, vous pouvez à tout moment modifier votre commerce, <strong>télécharger vos données</strong> ou <strong>supprimer votre compte</strong>. Pour toute autre demande : ${SITE.email ? `<a class="link" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : fill('', 'Email de contact')}. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>`},
+};
+function legalPage(key) {
+  const k = LEGAL[key] ? key : 'mentions', d = LEGAL[k];
+  const logged = S.uid && me();
+  return `<div class="land">
+  <header class="land-top"><a href="${logged ? '#/vitrine' : '#'}" data-act="home" style="color:inherit;text-decoration:none" aria-label="TrocCommerce, accueil">${brand(36, 20)}</a>
+    <button class="btn ghost sm" data-act="home">${ic.back(15)} ${logged ? "Retour à l'application" : "Retour à l'accueil"}</button></header>
+  <main class="doc">
+    <nav class="doc-tabs chips" aria-label="Documents légaux">${Object.entries(LEGAL).map(([id, x]) => `<a class="chip" href="#/legal/${id}" ${id === k ? 'aria-current="page"' : ''}>${x.title}</a>`).join('')}</nav>
+    <article class="card"><h1>${d.title}</h1><p class="mono muted" style="font-size:11.5px">Dernière mise à jour : 21 décembre 2026</p>${d.body()}</article>
+  </main>
+  ${siteFooter()}</div>`;
 }
 
 /* ---------- Fenêtres (modales) ---------- */
@@ -719,7 +961,12 @@ function modalView() {
 
   if (m.type === 'product') {
     const p = m.id ? product(m.id) : null, emoji = m.emoji || p?.emoji || PRODUCT_EMOJIS[0];
+    const photo = m.photo !== undefined ? m.photo : (p?.photo || '');
     return wrap('productForm', p ? 'Modifier le produit' : 'Ajouter un produit', `
+      <div><span class="lbl">Photo (facultatif)</span><div class="photo-in">
+        <div class="prev">${m.photoBusy ? '<span style="font-size:12px">…</span>' : photo ? `<img src="${esc(photo)}" alt="Aperçu de la photo">` : ic.camera(24)}</div>
+        <div class="stack" style="--g:6px"><label class="btn ghost sm file">${ic.camera(15)} ${photo ? 'Changer la photo' : 'Ajouter une photo'}<input type="file" id="f-photo" data-ctl="1" accept="image/*" aria-label="Choisir une photo du produit"></label>
+        ${photo ? `<button type="button" class="link" style="font-size:13px;display:block;color:var(--danger)" data-act="remove-photo">Retirer la photo</button>` : '<p class="hint" style="margin:0">Une photo rend votre produit plus attractif.</p>'}</div></div></div>
       <div><span class="lbl">Icône</span><div class="picker" role="group" aria-label="Choisir une icône">${PRODUCT_EMOJIS.map(e => `<button type="button" data-act="pick-emoji" data-v="${e}" aria-pressed="${e === emoji}" aria-label="${e}">${e}</button>`).join('')}</div></div>
       <div><label class="lbl" for="f-name">Nom du produit</label><input class="field" id="f-name" maxlength="${LIMITS.name}" placeholder="Ex. Huile d'olive bio 50 cl" value="${esc(p?.name)}" required></div>
       <div><label class="lbl" for="f-cat">Catégorie</label><select class="field" id="f-cat">${CATEGORIES.map(c => `<option ${c === (p?.category || 'Alimentaire') ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
@@ -757,7 +1004,8 @@ function modalView() {
         <input class="field" id="pr-name" value="${esc(b.name)}" maxlength="${LIMITS.name}"></div></div>
       <div class="g2"><div><label class="lbl" for="pr-kind">Type</label><select class="field" id="pr-kind">${[...new Set([b.kind, ...BUSINESS_KINDS])].map(k => `<option ${k === b.kind ? 'selected' : ''}>${esc(k)}</option>`).join('')}</select></div>
         <div><label class="lbl" for="pr-city">Ville / quartier</label><input class="field" id="pr-city" value="${esc(b.city)}" maxlength="${LIMITS.city}" placeholder="Facultatif"></div></div>
-      <div><label class="lbl" for="pr-desc">Présentation (facultatif)</label><textarea class="field" id="pr-desc" rows="3" maxlength="${LIMITS.description}" placeholder="Ce que vous vendez, ce que vous recherchez…">${esc(b.description)}</textarea></div>
+      <div><label class="lbl" for="pr-desc">Présentation (facultatif)</label><textarea class="field" id="pr-desc" rows="3" maxlength="${LIMITS.description}" placeholder="Votre commerce en quelques mots…">${esc(b.description)}</textarea></div>
+      <div><label class="lbl" for="pr-wanted">Ce que je recherche (facultatif)</label><textarea class="field" id="pr-wanted" rows="2" maxlength="${LIMITS.wanted}" placeholder="Ex. farine, bocaux en verre, café en grains…">${esc(b.wanted)}</textarea><p class="hint">Affiché sur votre fiche : les autres commerces sauront quoi vous proposer.</p></div>
       ${actions('Enregistrer')}
       <div style="border-top:1px solid var(--line);padding-top:14px"><button type="button" class="link dangert" style="font-size:14px" data-act="open-delete-account">Supprimer mon compte</button></div>`);
   }
@@ -781,6 +1029,45 @@ function closeModal() { ui.modal = null; ui.newChatQ = ''; render(); }
 
 function autoGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 140) + 'px'; }
 function invalid(id, msg) { const el = document.getElementById(id); if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); } toast(msg, 'error'); }
+
+/* Réduit la photo (800 px max, JPEG) pour qu'elle tienne dans le stockage */
+function compressImage(file, max = 800, quality = .74) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+    img.src = url;
+  });
+}
+async function exportData() {
+  try {
+    const d = await api.exportData();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], {type: 'application/json'}));
+    a.download = `troccommerce-mes-donnees-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    toast('Vos données ont été téléchargées.');
+  } catch (e) { toast(e instanceof AppError ? e.message : 'Téléchargement impossible.', 'error'); }
+}
+/* Application installable (PWA) */
+let deferredInstall = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; render(); });
+addEventListener('appinstalled', () => { deferredInstall = null; render(); toast('TrocCommerce est installé sur votre appareil.'); });
+async function promptInstall() {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  try { await deferredInstall.userChoice; } catch {}
+  deferredInstall = null; ui.menu = false; render();
+}
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
 
 /* ---------- Événements ---------- */
 document.addEventListener('click', ev => {
@@ -808,6 +1095,17 @@ document.addEventListener('click', ev => {
     case 'new-chat': return openModal({type: 'new-chat'});
     case 'chat': ui.modal = null; ui.newChatQ = ''; return go('messages', id);
     case 'pw-toggle': { const f = document.getElementById(v); const show = f.type === 'password'; f.type = show ? 'text' : 'password'; el.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'); return; }
+    case 'biz': ui.modal = null; return go('commerce', id);
+    case 'back': return history.length > 1 ? history.back() : go('vitrine');
+    case 'home': ev.preventDefault(); if (S.uid && me()) return go('vitrine'); history.pushState(null, '', location.pathname + location.search); render(); return scrollTo(0, 0);
+    case 'start': {
+      ui.authMode = v; ui.authErr = ''; render();
+      const f = $('#authForm'); if (f) { f.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block: 'center'}); setTimeout(() => (document.getElementById(v === 'signup' ? 'a-name' : 'a-email'))?.focus({preventScroll: true}), 350); }
+      return;
+    }
+    case 'remove-photo': ui.modal.photo = ''; return render();
+    case 'export': return exportData();
+    case 'install': return promptInstall();
     case 'accept': return run(() => api.acceptExchange(id), 'Échange conclu ! Les stocks ont été mis à jour.');
     case 'refuse': return run(() => api.refuseExchange(id), 'Proposition refusée.');
     case 'cancel': return run(() => api.cancelExchange(id), 'Proposition annulée.');
@@ -816,6 +1114,16 @@ document.addEventListener('click', ev => {
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') { if (ui.modal) closeModal(); else if (ui.menu) { ui.menu = false; render(); } }
   if (ev.key === 'Enter' && !ev.shiftKey && ev.target.id === 'm-text' && !ev.isComposing && matchMedia('(hover:hover)').matches) { ev.preventDefault(); ev.target.form.requestSubmit(); }
+});
+document.addEventListener('change', async ev => {
+  if (ev.target.id !== 'f-photo' || !ui.modal) return;
+  const file = ev.target.files && ev.target.files[0]; if (!file) return;
+  const m = ui.modal;
+  if (!/^image\//.test(file.type)) return toast('Choisissez une image (JPG, PNG, HEIC…).', 'error');
+  m.photoBusy = true; render();
+  try { const url = await compressImage(file); if (ui.modal === m) m.photo = url; }
+  catch { toast("Impossible de lire cette image. Essayez une autre photo.", 'error'); }
+  finally { m.photoBusy = false; if (ui.modal === m) render(); }
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
@@ -857,7 +1165,8 @@ document.addEventListener('submit', async ev => {
     const name = val('f-name').trim(), qty = toInt(val('f-qty'));
     if (!name) return invalid('f-name', 'Indiquez le nom du produit.');
     if (!(qty >= (p ? 0 : 1)) || qty > LIMITS.qty) return invalid('f-qty', p ? 'Indiquez une quantité (0 ou plus).' : 'Indiquez une quantité d\'au moins 1.');
-    const data = {emoji: m.emoji || p?.emoji || PRODUCT_EMOJIS[0], name, category: val('f-cat'), quantity: qty, unit: val('f-unit').trim() || 'unités', description: val('f-desc').trim()};
+    if (m.photoBusy) return toast('La photo est en cours de préparation, un instant…', 'error');
+    const data = {emoji: m.emoji || p?.emoji || PRODUCT_EMOJIS[0], name, category: val('f-cat'), quantity: qty, unit: val('f-unit').trim() || 'unités', description: val('f-desc').trim(), photo: m.photo !== undefined ? m.photo : (p?.photo || '')};
     const back = m.back;
     ui.modal = null;
     const ok = await run(() => p ? api.updateProduct(p.id, data) : api.createProduct(data), p ? 'Produit mis à jour.' : 'Produit ajouté à votre stock.');
@@ -881,7 +1190,7 @@ document.addEventListener('submit', async ev => {
   if (f === 'profileForm') {
     const name = val('pr-name').trim();
     if (name.length < 2) return invalid('pr-name', 'Le nom doit contenir au moins 2 caractères.');
-    const data = {name, emoji: val('pr-emoji'), kind: val('pr-kind'), city: val('pr-city').trim(), description: val('pr-desc').trim()};
+    const data = {name, emoji: val('pr-emoji'), kind: val('pr-kind'), city: val('pr-city').trim(), description: val('pr-desc').trim(), wanted: val('pr-wanted').trim()};
     ui.modal = null;
     return run(() => api.updateBusiness(data), 'Commerce mis à jour.');
   }
